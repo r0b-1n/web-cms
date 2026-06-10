@@ -1,0 +1,5 @@
+# Replace with the real domain before going live. Caddy handles TLS automatically.
+example.com {
+	encode gzip
+	reverse_proxy app:3000
+}

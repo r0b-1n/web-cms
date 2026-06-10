@@ -1,31 +1,51 @@
-version: '3'
-
+# Production deployment: single own server.
+# Usage: docker compose up -d --build
+# Local development runs against the native PostgreSQL install instead (see README).
 services:
-  payload:
-    image: node:18-alpine
-    ports:
-      - '3000:3000'
-    volumes:
-      - .:/home/node/app
-      - node_modules:/home/node/app/node_modules
-    working_dir: /home/node/app/
-    command: sh -c "yarn install && yarn dev"
-    depends_on:
-      - mongo
+  app:
+    build: .
+    restart: unless-stopped
     env_file:
-      - .env
-
-  mongo:
-    image: mongo:latest
-    ports:
-      - '27017:27017'
-    command:
-      - --storageEngine=wiredTiger
+      - .env.production
+    depends_on:
+      db:
+        condition: service_healthy
     volumes:
-      - data:/data/db
-    logging:
-      driver: none
+      # Media uploads live outside the container image
+      - media:/app/public/media
+    expose:
+      - '3000'
+
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: payload_website
+      POSTGRES_USER: payload
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env.production}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U payload -d payload_website']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
 
 volumes:
-  data:
-  node_modules:
+  media:
+  pgdata:
+  caddy_data:
+  caddy_config:
