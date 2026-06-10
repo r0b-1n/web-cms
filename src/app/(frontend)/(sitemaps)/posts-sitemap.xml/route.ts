@@ -3,6 +3,8 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
 
+import { defaultLocale, locales } from '@/i18n/locales'
+
 const getPostsSitemap = unstable_cache(
   async () => {
     const payload = await getPayload({ config })
@@ -17,6 +19,7 @@ const getPostsSitemap = unstable_cache(
       draft: false,
       depth: 0,
       limit: 1000,
+      locale: 'all',
       pagination: false,
       where: {
         _status: {
@@ -32,12 +35,21 @@ const getPostsSitemap = unstable_cache(
     const dateFallback = new Date().toISOString()
 
     const sitemap = results.docs
-      ? results.docs
-          .filter((post) => Boolean(post?.slug))
-          .map((post) => ({
-            loc: `${SITE_URL}/posts/${post?.slug}`,
-            lastmod: post.updatedAt || dateFallback,
-          }))
+      ? results.docs.flatMap((post) => {
+          // With locale: 'all' the localized slug is keyed by locale
+          const slugByLocale = (post?.slug ?? {}) as unknown as Record<string, string | undefined>
+
+          return locales.flatMap((locale) => {
+            const slug = slugByLocale[locale] ?? slugByLocale[defaultLocale]
+            if (!slug) return []
+            return [
+              {
+                loc: `${SITE_URL}/${locale}/posts/${slug}`,
+                lastmod: post.updatedAt || dateFallback,
+              },
+            ]
+          })
+        })
       : []
 
     return sitemap

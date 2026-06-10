@@ -5,6 +5,7 @@ import { revalidateHeader } from './hooks/revalidateHeader'
 
 export const Header: GlobalConfig = {
   slug: 'header',
+  label: { de: 'Navigation (Header)', en: 'Header' },
   access: {
     read: () => true,
   },
@@ -12,6 +13,12 @@ export const Header: GlobalConfig = {
     {
       name: 'navItems',
       type: 'array',
+      localized: true,
+      label: { de: 'Menüpunkte', en: 'Nav Items' },
+      labels: {
+        singular: { de: 'Menüpunkt', en: 'Nav Item' },
+        plural: { de: 'Menüpunkte', en: 'Nav Items' },
+      },
       fields: [
         link({
           appearances: false,

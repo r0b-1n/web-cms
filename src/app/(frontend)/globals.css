@@ -87,16 +87,23 @@
 }
 
 :root {
+  /* ===== Design tokens (Platzhalter-Palette — wird durch die finale CI ersetzt) =====
+     Das Relaunch-Design landet ausschließlich hier; Blöcke referenzieren nur Tokens. */
+  --brand-primary: oklch(45% 0.15 255deg);
+  --brand-primary-foreground: oklch(98.5% 0 0deg);
+  --brand-secondary: oklch(85% 0.06 255deg);
+  --brand-secondary-foreground: oklch(20.5% 0 0deg);
+
   --background: oklch(100% 0 0deg);
   --foreground: oklch(14.5% 0 0deg);
   --card: oklch(96.5% 0.005 265deg);
   --card-foreground: oklch(14.5% 0 0deg);
   --popover: oklch(100% 0 0deg);
   --popover-foreground: oklch(14.5% 0 0deg);
-  --primary: oklch(20.5% 0 0deg);
-  --primary-foreground: oklch(98.5% 0 0deg);
-  --secondary: oklch(97% 0 0deg);
-  --secondary-foreground: oklch(20.5% 0 0deg);
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--brand-primary-foreground);
+  --secondary: var(--brand-secondary);
+  --secondary-foreground: var(--brand-secondary-foreground);
   --muted: oklch(97% 0 0deg);
   --muted-foreground: oklch(55.6% 0 0deg);
   --accent: oklch(97% 0 0deg);
@@ -214,11 +221,3 @@
   }
 }
 
-html {
-  opacity: 0;
-}
-
-html[data-theme='dark'],
-html[data-theme='light'] {
-  opacity: initial;
-}

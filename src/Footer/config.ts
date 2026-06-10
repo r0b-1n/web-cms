@@ -5,6 +5,7 @@ import { revalidateFooter } from './hooks/revalidateFooter'
 
 export const Footer: GlobalConfig = {
   slug: 'footer',
+  label: { de: 'Footer', en: 'Footer' },
   access: {
     read: () => true,
   },
@@ -12,6 +13,12 @@ export const Footer: GlobalConfig = {
     {
       name: 'navItems',
       type: 'array',
+      localized: true,
+      label: { de: 'Menüpunkte', en: 'Nav Items' },
+      labels: {
+        singular: { de: 'Menüpunkt', en: 'Nav Item' },
+        plural: { de: 'Menüpunkte', en: 'Nav Items' },
+      },
       fields: [
         link({
           appearances: false,

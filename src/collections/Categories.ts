@@ -6,6 +6,10 @@ import { slugField } from 'payload'
 
 export const Categories: CollectionConfig = {
   slug: 'categories',
+  labels: {
+    singular: { de: 'Kategorie', en: 'Category' },
+    plural: { de: 'Kategorien', en: 'Categories' },
+  },
   access: {
     create: authenticated,
     delete: authenticated,
@@ -20,6 +24,8 @@ export const Categories: CollectionConfig = {
       name: 'title',
       type: 'text',
       required: true,
+      localized: true,
+      label: { de: 'Titel', en: 'Title' },
     },
     slugField({
       position: undefined,

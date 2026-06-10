@@ -3,6 +3,8 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
 
+import { defaultLocale, locales } from '@/i18n/locales'
+
 const getPagesSitemap = unstable_cache(
   async () => {
     const payload = await getPayload({ config })
@@ -17,6 +19,7 @@ const getPagesSitemap = unstable_cache(
       draft: false,
       depth: 0,
       limit: 1000,
+      locale: 'all',
       pagination: false,
       where: {
         _status: {
@@ -31,26 +34,33 @@ const getPagesSitemap = unstable_cache(
 
     const dateFallback = new Date().toISOString()
 
-    const defaultSitemap = [
+    const defaultSitemap = locales.flatMap((locale) => [
       {
-        loc: `${SITE_URL}/search`,
+        loc: `${SITE_URL}/${locale}/search`,
         lastmod: dateFallback,
       },
       {
-        loc: `${SITE_URL}/posts`,
+        loc: `${SITE_URL}/${locale}/posts`,
         lastmod: dateFallback,
       },
-    ]
+    ])
 
     const sitemap = results.docs
-      ? results.docs
-          .filter((page) => Boolean(page?.slug))
-          .map((page) => {
-            return {
-              loc: page?.slug === 'home' ? `${SITE_URL}/` : `${SITE_URL}/${page?.slug}`,
-              lastmod: page.updatedAt || dateFallback,
-            }
+      ? results.docs.flatMap((page) => {
+          // With locale: 'all' the localized slug is keyed by locale
+          const slugByLocale = (page?.slug ?? {}) as unknown as Record<string, string | undefined>
+
+          return locales.flatMap((locale) => {
+            const slug = slugByLocale[locale] ?? slugByLocale[defaultLocale]
+            if (!slug) return []
+            return [
+              {
+                loc: slug === 'home' ? `${SITE_URL}/${locale}` : `${SITE_URL}/${locale}/${slug}`,
+                lastmod: page.updatedAt || dateFallback,
+              },
+            ]
           })
+        })
       : []
 
     return [...defaultSitemap, ...sitemap]

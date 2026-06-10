@@ -12,47 +12,55 @@ import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
+import { defaultLocale, isLocale, locales, type Locale } from '@/i18n/locales'
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
-  const pages = await payload.find({
-    collection: 'pages',
-    draft: false,
-    limit: 1000,
-    overrideAccess: false,
-    pagination: false,
-    select: {
-      slug: true,
-    },
-  })
 
-  const params = pages.docs
-    ?.filter((doc) => {
-      return doc.slug !== 'home'
+  const params: { locale: Locale; slug: string }[] = []
+
+  for (const locale of locales) {
+    const pages = await payload.find({
+      collection: 'pages',
+      draft: false,
+      limit: 1000,
+      locale,
+      overrideAccess: false,
+      pagination: false,
+      select: {
+        slug: true,
+      },
     })
-    .map(({ slug }) => {
-      return { slug }
-    })
+
+    for (const doc of pages.docs ?? []) {
+      if (doc.slug && doc.slug !== 'home') {
+        params.push({ locale, slug: doc.slug })
+      }
+    }
+  }
 
   return params
 }
 
 type Args = {
   params: Promise<{
+    locale: string
     slug?: string
   }>
 }
 
 export default async function Page({ params: paramsPromise }: Args) {
   const { isEnabled: draft } = await draftMode()
-  const { slug = 'home' } = await paramsPromise
+  const { locale, slug = 'home' } = await paramsPromise
+  if (!isLocale(locale)) return null
   // Decode to support slugs with special characters
   const decodedSlug = decodeURIComponent(slug)
-  const url = '/' + decodedSlug
+  const url = `/${locale}/${decodedSlug}`
   let page: RequiredDataFromCollectionSlug<'pages'> | null
 
   page = await queryPageBySlug({
     slug: decodedSlug,
+    locale,
   })
 
   // Remove this code once your website is seeded
@@ -75,23 +83,26 @@ export default async function Page({ params: paramsPromise }: Args) {
       {draft && <LivePreviewListener />}
 
       <RenderHero {...hero} />
-      <RenderBlocks blocks={layout} />
+      <RenderBlocks blocks={layout} locale={locale} />
     </article>
   )
 }
 
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
-  const { slug = 'home' } = await paramsPromise
+  const { locale, slug = 'home' } = await paramsPromise
+  if (!isLocale(locale)) return {}
   // Decode to support slugs with special characters
   const decodedSlug = decodeURIComponent(slug)
   const page = await queryPageBySlug({
     slug: decodedSlug,
+    locale,
   })
 
-  return generateMeta({ doc: page })
+  const pathname = decodedSlug === 'home' ? `/${locale}` : `/${locale}/${decodedSlug}`
+  return generateMeta({ doc: page, pathname })
 }
 
-const queryPageBySlug = cache(async ({ slug }: { slug: string }) => {
+const queryPageBySlug = cache(async ({ slug, locale }: { slug: string; locale: Locale }) => {
   const { isEnabled: draft } = await draftMode()
 
   const payload = await getPayload({ config: configPromise })
@@ -100,6 +111,7 @@ const queryPageBySlug = cache(async ({ slug }: { slug: string }) => {
     collection: 'pages',
     draft,
     limit: 1,
+    locale,
     pagination: false,
     overrideAccess: draft,
     where: {
@@ -109,5 +121,37 @@ const queryPageBySlug = cache(async ({ slug }: { slug: string }) => {
     },
   })
 
-  return result.docs?.[0] || null
+  if (result.docs?.[0]) return result.docs[0]
+
+  // Untranslated documents stay reachable via their default-locale slug;
+  // re-fetch by id so localized fields fall back per config.
+  if (locale !== defaultLocale) {
+    const fallback = await payload.find({
+      collection: 'pages',
+      draft,
+      limit: 1,
+      locale: defaultLocale,
+      pagination: false,
+      overrideAccess: draft,
+      select: { slug: true },
+      where: {
+        slug: {
+          equals: slug,
+        },
+      },
+    })
+
+    const id = fallback.docs?.[0]?.id
+    if (id) {
+      return await payload.findByID({
+        collection: 'pages',
+        id,
+        draft,
+        locale,
+        overrideAccess: draft,
+      })
+    }
+  }
+
+  return null
 })

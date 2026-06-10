@@ -8,46 +8,55 @@ import { draftMode } from 'next/headers'
 import React, { cache } from 'react'
 import RichText from '@/components/RichText'
 
-import type { Post } from '@/payload-types'
-
 import { PostHero } from '@/heros/PostHero'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
+import { defaultLocale, isLocale, locales, type Locale } from '@/i18n/locales'
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
-  const posts = await payload.find({
-    collection: 'posts',
-    draft: false,
-    limit: 1000,
-    overrideAccess: false,
-    pagination: false,
-    select: {
-      slug: true,
-    },
-  })
 
-  const params = posts.docs.map(({ slug }) => {
-    return { slug }
-  })
+  const params: { locale: Locale; slug: string }[] = []
+
+  for (const locale of locales) {
+    const posts = await payload.find({
+      collection: 'posts',
+      draft: false,
+      limit: 1000,
+      locale,
+      overrideAccess: false,
+      pagination: false,
+      select: {
+        slug: true,
+      },
+    })
+
+    for (const doc of posts.docs ?? []) {
+      if (doc.slug) {
+        params.push({ locale, slug: doc.slug })
+      }
+    }
+  }
 
   return params
 }
 
 type Args = {
   params: Promise<{
+    locale: string
     slug?: string
   }>
 }
 
 export default async function Post({ params: paramsPromise }: Args) {
   const { isEnabled: draft } = await draftMode()
-  const { slug = '' } = await paramsPromise
+  const { locale, slug = '' } = await paramsPromise
+  if (!isLocale(locale)) return null
   // Decode to support slugs with special characters
   const decodedSlug = decodeURIComponent(slug)
-  const url = '/posts/' + decodedSlug
-  const post = await queryPostBySlug({ slug: decodedSlug })
+  const url = `/${locale}/posts/${decodedSlug}`
+  const post = await queryPostBySlug({ slug: decodedSlug, locale })
 
   if (!post) return <PayloadRedirects url={url} />
 
@@ -78,15 +87,16 @@ export default async function Post({ params: paramsPromise }: Args) {
 }
 
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
-  const { slug = '' } = await paramsPromise
+  const { locale, slug = '' } = await paramsPromise
+  if (!isLocale(locale)) return {}
   // Decode to support slugs with special characters
   const decodedSlug = decodeURIComponent(slug)
-  const post = await queryPostBySlug({ slug: decodedSlug })
+  const post = await queryPostBySlug({ slug: decodedSlug, locale })
 
-  return generateMeta({ doc: post })
+  return generateMeta({ doc: post, pathname: `/${locale}/posts/${decodedSlug}` })
 }
 
-const queryPostBySlug = cache(async ({ slug }: { slug: string }) => {
+const queryPostBySlug = cache(async ({ slug, locale }: { slug: string; locale: Locale }) => {
   const { isEnabled: draft } = await draftMode()
 
   const payload = await getPayload({ config: configPromise })
@@ -95,6 +105,7 @@ const queryPostBySlug = cache(async ({ slug }: { slug: string }) => {
     collection: 'posts',
     draft,
     limit: 1,
+    locale,
     overrideAccess: draft,
     pagination: false,
     where: {
@@ -104,5 +115,37 @@ const queryPostBySlug = cache(async ({ slug }: { slug: string }) => {
     },
   })
 
-  return result.docs?.[0] || null
+  if (result.docs?.[0]) return result.docs[0]
+
+  // Untranslated documents stay reachable via their default-locale slug;
+  // re-fetch by id so localized fields fall back per config.
+  if (locale !== defaultLocale) {
+    const fallback = await payload.find({
+      collection: 'posts',
+      draft,
+      limit: 1,
+      locale: defaultLocale,
+      overrideAccess: draft,
+      pagination: false,
+      select: { slug: true },
+      where: {
+        slug: {
+          equals: slug,
+        },
+      },
+    })
+
+    const id = fallback.docs?.[0]?.id
+    if (id) {
+      return await payload.findByID({
+        collection: 'posts',
+        id,
+        draft,
+        locale,
+        overrideAccess: draft,
+      })
+    }
+  }
+
+  return null
 })

@@ -12,27 +12,28 @@ import { linkGroup } from '@/fields/linkGroup'
 export const hero: Field = {
   name: 'hero',
   type: 'group',
+  localized: true,
   fields: [
     {
       name: 'type',
       type: 'select',
       defaultValue: 'lowImpact',
-      label: 'Type',
+      label: { de: 'Variante', en: 'Type' },
       options: [
         {
-          label: 'None',
+          label: { de: 'Ohne Hero', en: 'None' },
           value: 'none',
         },
         {
-          label: 'High Impact',
+          label: { de: 'Groß (mit Bild)', en: 'High Impact' },
           value: 'highImpact',
         },
         {
-          label: 'Medium Impact',
+          label: { de: 'Mittel (mit Bild)', en: 'Medium Impact' },
           value: 'mediumImpact',
         },
         {
-          label: 'Low Impact',
+          label: { de: 'Klein (nur Text)', en: 'Low Impact' },
           value: 'lowImpact',
         },
       ],

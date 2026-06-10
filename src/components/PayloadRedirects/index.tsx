@@ -4,6 +4,7 @@ import type { Page, Post } from '@/payload-types'
 import { getCachedDocument } from '@/utilities/getDocument'
 import { getCachedRedirects } from '@/utilities/getRedirects'
 import { notFound, redirect } from 'next/navigation'
+import { defaultLocale, isLocale, localizeHref } from '@/i18n/locales'
 
 interface Props {
   disableNotFound?: boolean
@@ -14,11 +15,18 @@ interface Props {
 export const PayloadRedirects: React.FC<Props> = async ({ disableNotFound, url }) => {
   const redirects = await getCachedRedirects()()
 
-  const redirectItem = redirects.find((redirect) => redirect.from === url)
+  // Redirects are maintained without a locale prefix; match both variants
+  const [, maybeLocale, ...rest] = url.split('/')
+  const locale = isLocale(maybeLocale) ? maybeLocale : defaultLocale
+  const unlocalizedUrl = isLocale(maybeLocale) ? `/${rest.join('/')}` : url
+
+  const redirectItem = redirects.find(
+    (redirect) => redirect.from === url || redirect.from === unlocalizedUrl,
+  )
 
   if (redirectItem) {
     if (redirectItem.to?.url) {
-      redirect(redirectItem.to.url)
+      redirect(localizeHref(redirectItem.to.url, locale))
     }
 
     let redirectUrl: string
@@ -39,7 +47,7 @@ export const PayloadRedirects: React.FC<Props> = async ({ disableNotFound, url }
       }`
     }
 
-    if (redirectUrl) redirect(redirectUrl)
+    if (redirectUrl) redirect(localizeHref(redirectUrl, locale))
   }
 
   if (disableNotFound) return null

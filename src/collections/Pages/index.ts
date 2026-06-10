@@ -23,6 +23,10 @@ import {
 
 export const Pages: CollectionConfig<'pages'> = {
   slug: 'pages',
+  labels: {
+    singular: { de: 'Seite', en: 'Page' },
+    plural: { de: 'Seiten', en: 'Pages' },
+  },
   access: {
     create: authenticated,
     delete: authenticated,
@@ -39,17 +43,19 @@ export const Pages: CollectionConfig<'pages'> = {
   admin: {
     defaultColumns: ['title', 'slug', 'updatedAt'],
     livePreview: {
-      url: ({ data, req }) =>
+      url: ({ data, locale, req }) =>
         generatePreviewPath({
           slug: data?.slug,
           collection: 'pages',
+          locale: locale?.code,
           req,
         }),
     },
-    preview: (data, { req }) =>
+    preview: (data, { locale, req }) =>
       generatePreviewPath({
         slug: data?.slug as string,
         collection: 'pages',
+        locale,
         req,
       }),
     useAsTitle: 'title',
@@ -59,6 +65,8 @@ export const Pages: CollectionConfig<'pages'> = {
       name: 'title',
       type: 'text',
       required: true,
+      localized: true,
+      label: { de: 'Titel', en: 'Title' },
     },
     {
       type: 'tabs',
@@ -74,12 +82,18 @@ export const Pages: CollectionConfig<'pages'> = {
               type: 'blocks',
               blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock],
               required: true,
+              localized: true,
+              label: { de: 'Seitenaufbau', en: 'Layout' },
+              labels: {
+                singular: { de: 'Block', en: 'Block' },
+                plural: { de: 'Blöcke', en: 'Blocks' },
+              },
               admin: {
                 initCollapsed: true,
               },
             },
           ],
-          label: 'Content',
+          label: { de: 'Inhalt', en: 'Content' },
         },
         {
           name: 'meta',
@@ -92,12 +106,14 @@ export const Pages: CollectionConfig<'pages'> = {
             }),
             MetaTitleField({
               hasGenerateFn: true,
+              overrides: { localized: true },
             }),
             MetaImageField({
               relationTo: 'media',
+              overrides: { localized: true },
             }),
 
-            MetaDescriptionField({}),
+            MetaDescriptionField({ overrides: { localized: true } }),
             PreviewField({
               // if the `generateUrl` function is configured
               hasGenerateFn: true,
@@ -113,11 +129,12 @@ export const Pages: CollectionConfig<'pages'> = {
     {
       name: 'publishedAt',
       type: 'date',
+      label: { de: 'Veröffentlicht am', en: 'Published At' },
       admin: {
         position: 'sidebar',
       },
     },
-    slugField(),
+    slugField({ localized: true }),
   ],
   hooks: {
     afterChange: [revalidatePage],

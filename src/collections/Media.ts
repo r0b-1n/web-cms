@@ -16,6 +16,10 @@ const dirname = path.dirname(filename)
 
 export const Media: CollectionConfig = {
   slug: 'media',
+  labels: {
+    singular: { de: 'Medien-Datei', en: 'Media' },
+    plural: { de: 'Medien', en: 'Media' },
+  },
   folders: true,
   access: {
     create: authenticated,
@@ -27,11 +31,15 @@ export const Media: CollectionConfig = {
     {
       name: 'alt',
       type: 'text',
+      localized: true,
+      label: { de: 'Alternativtext', en: 'Alt Text' },
       //required: true,
     },
     {
       name: 'caption',
       type: 'richText',
+      localized: true,
+      label: { de: 'Bildunterschrift', en: 'Caption' },
       editor: lexicalEditor({
         features: ({ rootFeatures }) => {
           return [...rootFeatures, FixedToolbarFeature(), InlineToolbarFeature()]

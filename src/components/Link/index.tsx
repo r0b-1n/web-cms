@@ -1,9 +1,14 @@
+'use client'
+
 import { Button, type ButtonProps } from '@/components/ui/button'
 import { cn } from '@/utilities/ui'
 import Link from 'next/link'
 import React from 'react'
 
 import type { Page, Post } from '@/payload-types'
+
+import { localizeHref } from '@/i18n/locales'
+import { useLocale } from '@/i18n/useLocale'
 
 type CMSLinkType = {
   appearance?: 'inline' | ButtonProps['variant']
@@ -33,12 +38,17 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
     url,
   } = props
 
-  const href =
+  const locale = useLocale()
+
+  const rawHref =
     type === 'reference' && typeof reference?.value === 'object' && reference.value.slug
       ? `${reference?.relationTo !== 'pages' ? `/${reference?.relationTo}` : ''}/${
           reference.value.slug
         }`
       : url
+
+  // Internal links get the active locale prefix (`/about` → `/en/about`)
+  const href = rawHref ? localizeHref(rawHref, locale) : rawHref
 
   if (!href) return null
 

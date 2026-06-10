@@ -29,6 +29,10 @@ import { slugField } from 'payload'
 
 export const Posts: CollectionConfig<'posts'> = {
   slug: 'posts',
+  labels: {
+    singular: { de: 'News-Beitrag', en: 'Post' },
+    plural: { de: 'News', en: 'Posts' },
+  },
   access: {
     create: authenticated,
     delete: authenticated,
@@ -50,17 +54,19 @@ export const Posts: CollectionConfig<'posts'> = {
   admin: {
     defaultColumns: ['title', 'slug', 'updatedAt'],
     livePreview: {
-      url: ({ data, req }) =>
+      url: ({ data, locale, req }) =>
         generatePreviewPath({
           slug: data?.slug,
           collection: 'posts',
+          locale: locale?.code,
           req,
         }),
     },
-    preview: (data, { req }) =>
+    preview: (data, { locale, req }) =>
       generatePreviewPath({
         slug: data?.slug as string,
         collection: 'posts',
+        locale,
         req,
       }),
     useAsTitle: 'title',
@@ -70,6 +76,8 @@ export const Posts: CollectionConfig<'posts'> = {
       name: 'title',
       type: 'text',
       required: true,
+      localized: true,
+      label: { de: 'Titel', en: 'Title' },
     },
     {
       type: 'tabs',
@@ -80,6 +88,7 @@ export const Posts: CollectionConfig<'posts'> = {
               name: 'heroImage',
               type: 'upload',
               relationTo: 'media',
+              label: { de: 'Beitragsbild', en: 'Hero Image' },
             },
             {
               name: 'content',
@@ -98,15 +107,17 @@ export const Posts: CollectionConfig<'posts'> = {
               }),
               label: false,
               required: true,
+              localized: true,
             },
           ],
-          label: 'Content',
+          label: { de: 'Inhalt', en: 'Content' },
         },
         {
           fields: [
             {
               name: 'relatedPosts',
               type: 'relationship',
+              label: { de: 'Ähnliche Beiträge', en: 'Related Posts' },
               admin: {
                 position: 'sidebar',
               },
@@ -123,6 +134,7 @@ export const Posts: CollectionConfig<'posts'> = {
             {
               name: 'categories',
               type: 'relationship',
+              label: { de: 'Kategorien', en: 'Categories' },
               admin: {
                 position: 'sidebar',
               },
@@ -143,12 +155,14 @@ export const Posts: CollectionConfig<'posts'> = {
             }),
             MetaTitleField({
               hasGenerateFn: true,
+              overrides: { localized: true },
             }),
             MetaImageField({
               relationTo: 'media',
+              overrides: { localized: true },
             }),
 
-            MetaDescriptionField({}),
+            MetaDescriptionField({ overrides: { localized: true } }),
             PreviewField({
               // if the `generateUrl` function is configured
               hasGenerateFn: true,
@@ -164,6 +178,7 @@ export const Posts: CollectionConfig<'posts'> = {
     {
       name: 'publishedAt',
       type: 'date',
+      label: { de: 'Veröffentlicht am', en: 'Published At' },
       admin: {
         date: {
           pickerAppearance: 'dayAndTime',
@@ -184,6 +199,7 @@ export const Posts: CollectionConfig<'posts'> = {
     {
       name: 'authors',
       type: 'relationship',
+      label: { de: 'Autoren', en: 'Authors' },
       admin: {
         position: 'sidebar',
       },
@@ -214,7 +230,7 @@ export const Posts: CollectionConfig<'posts'> = {
         },
       ],
     },
-    slugField(),
+    slugField({ localized: true }),
   ],
   hooks: {
     afterChange: [revalidatePost],
