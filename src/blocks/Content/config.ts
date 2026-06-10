@@ -8,27 +8,29 @@ import {
 } from '@payloadcms/richtext-lexical'
 
 import { link } from '@/fields/link'
+import { blockSettings } from '@/fields/blockSettings'
 
 const columnFields: Field[] = [
   {
     name: 'size',
     type: 'select',
     defaultValue: 'oneThird',
+    label: { de: 'Spaltenbreite', en: 'Size' },
     options: [
       {
-        label: 'One Third',
+        label: { de: 'Ein Drittel', en: 'One Third' },
         value: 'oneThird',
       },
       {
-        label: 'Half',
+        label: { de: 'Hälfte', en: 'Half' },
         value: 'half',
       },
       {
-        label: 'Two Thirds',
+        label: { de: 'Zwei Drittel', en: 'Two Thirds' },
         value: 'twoThirds',
       },
       {
-        label: 'Full',
+        label: { de: 'Volle Breite', en: 'Full' },
         value: 'full',
       },
     ],
@@ -51,6 +53,7 @@ const columnFields: Field[] = [
   {
     name: 'enableLink',
     type: 'checkbox',
+    label: { de: 'Link anzeigen', en: 'Enable Link' },
   },
   link({
     overrides: {
@@ -70,10 +73,20 @@ export const Content: Block = {
     {
       name: 'columns',
       type: 'array',
+      label: { de: 'Spalten', en: 'Columns' },
+      labels: {
+        singular: { de: 'Spalte', en: 'Column' },
+        plural: { de: 'Spalten', en: 'Columns' },
+      },
       admin: {
         initCollapsed: true,
       },
       fields: columnFields,
     },
+    blockSettings,
   ],
+  labels: {
+    plural: { de: 'Texte', en: 'Content' },
+    singular: { de: 'Text', en: 'Content' },
+  },
 }

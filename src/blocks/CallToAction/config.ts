@@ -8,6 +8,7 @@ import {
 } from '@payloadcms/richtext-lexical'
 
 import { linkGroup } from '../../fields/linkGroup'
+import { blockSettings } from '@/fields/blockSettings'
 
 export const CallToAction: Block = {
   slug: 'cta',
@@ -34,9 +35,10 @@ export const CallToAction: Block = {
         maxRows: 2,
       },
     }),
+    blockSettings,
   ],
   labels: {
-    plural: 'Calls to Action',
-    singular: 'Call to Action',
+    plural: { de: 'Call-to-Action', en: 'Calls to Action' },
+    singular: { de: 'Call-to-Action', en: 'Call to Action' },
   },
 }

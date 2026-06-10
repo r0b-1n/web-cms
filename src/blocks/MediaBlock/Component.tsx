@@ -37,7 +37,8 @@ export const MediaBlock: React.FC<Props> = (props) => {
       className={cn(
         '',
         {
-          container: enableGutter,
+          // BlockWrapper already provides the container when rendered as a layout block
+          container: enableGutter && !disableInnerContainer,
         },
         className,
       )}

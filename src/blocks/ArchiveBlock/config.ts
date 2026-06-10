@@ -7,6 +7,8 @@ import {
   lexicalEditor,
 } from '@payloadcms/richtext-lexical'
 
+import { blockSettings } from '@/fields/blockSettings'
+
 export const Archive: Block = {
   slug: 'archive',
   interfaceName: 'ArchiveBlock',
@@ -24,19 +26,20 @@ export const Archive: Block = {
           ]
         },
       }),
-      label: 'Intro Content',
+      label: { de: 'Einleitungstext', en: 'Intro Content' },
     },
     {
       name: 'populateBy',
       type: 'select',
       defaultValue: 'collection',
+      label: { de: 'Beiträge auswählen per', en: 'Populate by' },
       options: [
         {
-          label: 'Collection',
+          label: { de: 'Automatisch (nach Kategorie)', en: 'Collection' },
           value: 'collection',
         },
         {
-          label: 'Individual Selection',
+          label: { de: 'Manuelle Auswahl', en: 'Individual Selection' },
           value: 'selection',
         },
       ],
@@ -48,10 +51,10 @@ export const Archive: Block = {
         condition: (_, siblingData) => siblingData.populateBy === 'collection',
       },
       defaultValue: 'posts',
-      label: 'Collections To Show',
+      label: { de: 'Inhaltstyp', en: 'Collections To Show' },
       options: [
         {
-          label: 'Posts',
+          label: { de: 'News', en: 'Posts' },
           value: 'posts',
         },
       ],
@@ -63,7 +66,7 @@ export const Archive: Block = {
         condition: (_, siblingData) => siblingData.populateBy === 'collection',
       },
       hasMany: true,
-      label: 'Categories To Show',
+      label: { de: 'Kategorien einschränken', en: 'Categories To Show' },
       relationTo: 'categories',
     },
     {
@@ -74,7 +77,7 @@ export const Archive: Block = {
         step: 1,
       },
       defaultValue: 10,
-      label: 'Limit',
+      label: { de: 'Maximale Anzahl', en: 'Limit' },
     },
     {
       name: 'selectedDocs',
@@ -83,12 +86,13 @@ export const Archive: Block = {
         condition: (_, siblingData) => siblingData.populateBy === 'selection',
       },
       hasMany: true,
-      label: 'Selection',
+      label: { de: 'Ausgewählte Beiträge', en: 'Selection' },
       relationTo: ['posts'],
     },
+    blockSettings,
   ],
   labels: {
-    plural: 'Archives',
-    singular: 'Archive',
+    plural: { de: 'News-Listen', en: 'Archives' },
+    singular: { de: 'News-Liste', en: 'Archive' },
   },
 }

@@ -7,6 +7,8 @@ import {
   lexicalEditor,
 } from '@payloadcms/richtext-lexical'
 
+import { blockSettings } from '@/fields/blockSettings'
+
 export const FormBlock: Block = {
   slug: 'formBlock',
   interfaceName: 'FormBlock',
@@ -16,11 +18,12 @@ export const FormBlock: Block = {
       type: 'relationship',
       relationTo: 'forms',
       required: true,
+      label: { de: 'Formular', en: 'Form' },
     },
     {
       name: 'enableIntro',
       type: 'checkbox',
-      label: 'Enable Intro Content',
+      label: { de: 'Einleitungstext anzeigen', en: 'Enable Intro Content' },
     },
     {
       name: 'introContent',
@@ -38,14 +41,15 @@ export const FormBlock: Block = {
           ]
         },
       }),
-      label: 'Intro Content',
+      label: { de: 'Einleitungstext', en: 'Intro Content' },
     },
+    blockSettings,
   ],
   graphQL: {
     singularName: 'FormBlock',
   },
   labels: {
-    plural: 'Form Blocks',
-    singular: 'Form Block',
+    plural: { de: 'Formulare', en: 'Form Blocks' },
+    singular: { de: 'Formular', en: 'Form Block' },
   },
 }

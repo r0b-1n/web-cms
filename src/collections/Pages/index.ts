@@ -2,11 +2,18 @@ import type { CollectionConfig } from 'payload'
 
 import { authenticated } from '../../access/authenticated'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
+import { Accordion } from '../../blocks/Accordion/config'
 import { Archive } from '../../blocks/ArchiveBlock/config'
 import { CallToAction } from '../../blocks/CallToAction/config'
+import { Cards } from '../../blocks/Cards/config'
 import { Content } from '../../blocks/Content/config'
+import { Divider } from '../../blocks/Divider/config'
 import { FormBlock } from '../../blocks/Form/config'
+import { Gallery } from '../../blocks/Gallery/config'
+import { ImageText } from '../../blocks/ImageText/config'
+import { Logos } from '../../blocks/Logos/config'
 import { MediaBlock } from '../../blocks/MediaBlock/config'
+import { Quote } from '../../blocks/Quote/config'
 import { hero } from '@/heros/config'
 import { slugField } from 'payload'
 import { populatePublishedAt } from '../../hooks/populatePublishedAt'
@@ -80,7 +87,20 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock],
+              blocks: [
+                Content,
+                ImageText,
+                Cards,
+                MediaBlock,
+                Gallery,
+                Accordion,
+                Quote,
+                Logos,
+                CallToAction,
+                Archive,
+                FormBlock,
+                Divider,
+              ],
               required: true,
               localized: true,
               label: { de: 'Seitenaufbau', en: 'Layout' },

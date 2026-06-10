@@ -112,10 +112,12 @@ export interface Config {
   globals: {
     header: Header;
     footer: Footer;
+    'site-settings': SiteSetting;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
   };
   locale: 'de' | 'en' | 'fr';
   widgets: {
@@ -201,7 +203,20 @@ export interface Page {
       | null;
     media?: (number | null) | Media;
   };
-  layout: (CallToActionBlock | ContentBlock | MediaBlock | ArchiveBlock | FormBlock)[];
+  layout: (
+    | ContentBlock
+    | ImageTextBlock
+    | CardsBlock
+    | MediaBlock
+    | GalleryBlock
+    | AccordionBlock
+    | QuoteBlock
+    | LogosBlock
+    | CallToActionBlock
+    | ArchiveBlock
+    | FormBlock
+    | DividerBlock
+  )[];
   meta?: {
     title?: string | null;
     /**
@@ -441,54 +456,6 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "CallToActionBlock".
- */
-export interface CallToActionBlock {
-  richText?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  links?:
-    | {
-        link: {
-          type?: ('reference' | 'custom') | null;
-          newTab?: boolean | null;
-          reference?:
-            | ({
-                relationTo: 'pages';
-                value: number | Page;
-              } | null)
-            | ({
-                relationTo: 'posts';
-                value: number | Post;
-              } | null);
-          url?: string | null;
-          label: string;
-          /**
-           * Choose how the link should be rendered.
-           */
-          appearance?: ('default' | 'outline') | null;
-        };
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'cta';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ContentBlock".
  */
 export interface ContentBlock {
@@ -533,9 +500,124 @@ export interface ContentBlock {
         id?: string | null;
       }[]
     | null;
+  settings?: {
+    background?: ('default' | 'muted' | 'primary' | 'secondary' | 'dark') | null;
+    spacing?: ('none' | 'compact' | 'normal' | 'large') | null;
+    width?: ('narrow' | 'normal' | 'wide' | 'full') | null;
+    /**
+     * Optional: anchor for in-page links (e.g. "contact")
+     */
+    anchorId?: string | null;
+  };
   id?: string | null;
   blockName?: string | null;
   blockType: 'content';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImageTextBlock".
+ */
+export interface ImageTextBlock {
+  media: number | Media;
+  richText?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  imagePosition?: ('left' | 'right') | null;
+  links?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+          /**
+           * Choose how the link should be rendered.
+           */
+          appearance?: ('default' | 'outline') | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  settings?: {
+    background?: ('default' | 'muted' | 'primary' | 'secondary' | 'dark') | null;
+    spacing?: ('none' | 'compact' | 'normal' | 'large') | null;
+    width?: ('narrow' | 'normal' | 'wide' | 'full') | null;
+    /**
+     * Optional: anchor for in-page links (e.g. "contact")
+     */
+    anchorId?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'imageText';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CardsBlock".
+ */
+export interface CardsBlock {
+  columns?: ('2' | '3' | '4') | null;
+  cards?:
+    | {
+        image?: (number | null) | Media;
+        title: string;
+        text?: string | null;
+        enableLink?: boolean | null;
+        link?: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+          /**
+           * Choose how the link should be rendered.
+           */
+          appearance?: ('default' | 'outline') | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  settings?: {
+    background?: ('default' | 'muted' | 'primary' | 'secondary' | 'dark') | null;
+    spacing?: ('none' | 'compact' | 'normal' | 'large') | null;
+    width?: ('narrow' | 'normal' | 'wide' | 'full') | null;
+    /**
+     * Optional: anchor for in-page links (e.g. "contact")
+     */
+    anchorId?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'cards';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -543,9 +625,181 @@ export interface ContentBlock {
  */
 export interface MediaBlock {
   media: number | Media;
+  settings?: {
+    background?: ('default' | 'muted' | 'primary' | 'secondary' | 'dark') | null;
+    spacing?: ('none' | 'compact' | 'normal' | 'large') | null;
+    width?: ('narrow' | 'normal' | 'wide' | 'full') | null;
+    /**
+     * Optional: anchor for in-page links (e.g. "contact")
+     */
+    anchorId?: string | null;
+  };
   id?: string | null;
   blockName?: string | null;
   blockType: 'mediaBlock';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GalleryBlock".
+ */
+export interface GalleryBlock {
+  columns?: ('2' | '3' | '4') | null;
+  images: {
+    media: number | Media;
+    id?: string | null;
+  }[];
+  settings?: {
+    background?: ('default' | 'muted' | 'primary' | 'secondary' | 'dark') | null;
+    spacing?: ('none' | 'compact' | 'normal' | 'large') | null;
+    width?: ('narrow' | 'normal' | 'wide' | 'full') | null;
+    /**
+     * Optional: anchor for in-page links (e.g. "contact")
+     */
+    anchorId?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'gallery';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AccordionBlock".
+ */
+export interface AccordionBlock {
+  items: {
+    question: string;
+    answer: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+    id?: string | null;
+  }[];
+  settings?: {
+    background?: ('default' | 'muted' | 'primary' | 'secondary' | 'dark') | null;
+    spacing?: ('none' | 'compact' | 'normal' | 'large') | null;
+    width?: ('narrow' | 'normal' | 'wide' | 'full') | null;
+    /**
+     * Optional: anchor for in-page links (e.g. "contact")
+     */
+    anchorId?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'accordion';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "QuoteBlock".
+ */
+export interface QuoteBlock {
+  quote: string;
+  author?: string | null;
+  role?: string | null;
+  photo?: (number | null) | Media;
+  settings?: {
+    background?: ('default' | 'muted' | 'primary' | 'secondary' | 'dark') | null;
+    spacing?: ('none' | 'compact' | 'normal' | 'large') | null;
+    width?: ('narrow' | 'normal' | 'wide' | 'full') | null;
+    /**
+     * Optional: anchor for in-page links (e.g. "contact")
+     */
+    anchorId?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'quote';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LogosBlock".
+ */
+export interface LogosBlock {
+  grayscale?: boolean | null;
+  logos: {
+    media: number | Media;
+    name?: string | null;
+    id?: string | null;
+  }[];
+  settings?: {
+    background?: ('default' | 'muted' | 'primary' | 'secondary' | 'dark') | null;
+    spacing?: ('none' | 'compact' | 'normal' | 'large') | null;
+    width?: ('narrow' | 'normal' | 'wide' | 'full') | null;
+    /**
+     * Optional: anchor for in-page links (e.g. "contact")
+     */
+    anchorId?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'logos';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CallToActionBlock".
+ */
+export interface CallToActionBlock {
+  richText?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  links?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+          /**
+           * Choose how the link should be rendered.
+           */
+          appearance?: ('default' | 'outline') | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  settings?: {
+    background?: ('default' | 'muted' | 'primary' | 'secondary' | 'dark') | null;
+    spacing?: ('none' | 'compact' | 'normal' | 'large') | null;
+    width?: ('narrow' | 'normal' | 'wide' | 'full') | null;
+    /**
+     * Optional: anchor for in-page links (e.g. "contact")
+     */
+    anchorId?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'cta';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -577,6 +831,15 @@ export interface ArchiveBlock {
         value: number | Post;
       }[]
     | null;
+  settings?: {
+    background?: ('default' | 'muted' | 'primary' | 'secondary' | 'dark') | null;
+    spacing?: ('none' | 'compact' | 'normal' | 'large') | null;
+    width?: ('narrow' | 'normal' | 'wide' | 'full') | null;
+    /**
+     * Optional: anchor for in-page links (e.g. "contact")
+     */
+    anchorId?: string | null;
+  };
   id?: string | null;
   blockName?: string | null;
   blockType: 'archive';
@@ -603,6 +866,15 @@ export interface FormBlock {
     };
     [k: string]: unknown;
   } | null;
+  settings?: {
+    background?: ('default' | 'muted' | 'primary' | 'secondary' | 'dark') | null;
+    spacing?: ('none' | 'compact' | 'normal' | 'large') | null;
+    width?: ('narrow' | 'normal' | 'wide' | 'full') | null;
+    /**
+     * Optional: anchor for in-page links (e.g. "contact")
+     */
+    anchorId?: string | null;
+  };
   id?: string | null;
   blockName?: string | null;
   blockType: 'formBlock';
@@ -780,6 +1052,28 @@ export interface Form {
     | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DividerBlock".
+ */
+export interface DividerBlock {
+  /**
+   * Without a line the block acts as pure spacing (control height via Design → Vertical spacing)
+   */
+  showLine?: boolean | null;
+  settings?: {
+    background?: ('default' | 'muted' | 'primary' | 'secondary' | 'dark') | null;
+    spacing?: ('none' | 'compact' | 'normal' | 'large') | null;
+    width?: ('narrow' | 'normal' | 'wide' | 'full') | null;
+    /**
+     * Optional: anchor for in-page links (e.g. "contact")
+     */
+    anchorId?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'divider';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1084,11 +1378,18 @@ export interface PagesSelect<T extends boolean = true> {
   layout?:
     | T
     | {
-        cta?: T | CallToActionBlockSelect<T>;
         content?: T | ContentBlockSelect<T>;
+        imageText?: T | ImageTextBlockSelect<T>;
+        cards?: T | CardsBlockSelect<T>;
         mediaBlock?: T | MediaBlockSelect<T>;
+        gallery?: T | GalleryBlockSelect<T>;
+        accordion?: T | AccordionBlockSelect<T>;
+        quote?: T | QuoteBlockSelect<T>;
+        logos?: T | LogosBlockSelect<T>;
+        cta?: T | CallToActionBlockSelect<T>;
         archive?: T | ArchiveBlockSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
+        divider?: T | DividerBlockSelect<T>;
       };
   meta?:
     | T
@@ -1103,30 +1404,6 @@ export interface PagesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "CallToActionBlock_select".
- */
-export interface CallToActionBlockSelect<T extends boolean = true> {
-  richText?: T;
-  links?:
-    | T
-    | {
-        link?:
-          | T
-          | {
-              type?: T;
-              newTab?: T;
-              reference?: T;
-              url?: T;
-              label?: T;
-              appearance?: T;
-            };
-        id?: T;
-      };
-  id?: T;
-  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1151,6 +1428,84 @@ export interface ContentBlockSelect<T extends boolean = true> {
             };
         id?: T;
       };
+  settings?:
+    | T
+    | {
+        background?: T;
+        spacing?: T;
+        width?: T;
+        anchorId?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImageTextBlock_select".
+ */
+export interface ImageTextBlockSelect<T extends boolean = true> {
+  media?: T;
+  richText?: T;
+  imagePosition?: T;
+  links?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+              appearance?: T;
+            };
+        id?: T;
+      };
+  settings?:
+    | T
+    | {
+        background?: T;
+        spacing?: T;
+        width?: T;
+        anchorId?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CardsBlock_select".
+ */
+export interface CardsBlockSelect<T extends boolean = true> {
+  columns?: T;
+  cards?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+        text?: T;
+        enableLink?: T;
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+              appearance?: T;
+            };
+        id?: T;
+      };
+  settings?:
+    | T
+    | {
+        background?: T;
+        spacing?: T;
+        width?: T;
+        anchorId?: T;
+      };
   id?: T;
   blockName?: T;
 }
@@ -1160,6 +1515,136 @@ export interface ContentBlockSelect<T extends boolean = true> {
  */
 export interface MediaBlockSelect<T extends boolean = true> {
   media?: T;
+  settings?:
+    | T
+    | {
+        background?: T;
+        spacing?: T;
+        width?: T;
+        anchorId?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GalleryBlock_select".
+ */
+export interface GalleryBlockSelect<T extends boolean = true> {
+  columns?: T;
+  images?:
+    | T
+    | {
+        media?: T;
+        id?: T;
+      };
+  settings?:
+    | T
+    | {
+        background?: T;
+        spacing?: T;
+        width?: T;
+        anchorId?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AccordionBlock_select".
+ */
+export interface AccordionBlockSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  settings?:
+    | T
+    | {
+        background?: T;
+        spacing?: T;
+        width?: T;
+        anchorId?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "QuoteBlock_select".
+ */
+export interface QuoteBlockSelect<T extends boolean = true> {
+  quote?: T;
+  author?: T;
+  role?: T;
+  photo?: T;
+  settings?:
+    | T
+    | {
+        background?: T;
+        spacing?: T;
+        width?: T;
+        anchorId?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LogosBlock_select".
+ */
+export interface LogosBlockSelect<T extends boolean = true> {
+  grayscale?: T;
+  logos?:
+    | T
+    | {
+        media?: T;
+        name?: T;
+        id?: T;
+      };
+  settings?:
+    | T
+    | {
+        background?: T;
+        spacing?: T;
+        width?: T;
+        anchorId?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CallToActionBlock_select".
+ */
+export interface CallToActionBlockSelect<T extends boolean = true> {
+  richText?: T;
+  links?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+              appearance?: T;
+            };
+        id?: T;
+      };
+  settings?:
+    | T
+    | {
+        background?: T;
+        spacing?: T;
+        width?: T;
+        anchorId?: T;
+      };
   id?: T;
   blockName?: T;
 }
@@ -1174,6 +1659,14 @@ export interface ArchiveBlockSelect<T extends boolean = true> {
   categories?: T;
   limit?: T;
   selectedDocs?: T;
+  settings?:
+    | T
+    | {
+        background?: T;
+        spacing?: T;
+        width?: T;
+        anchorId?: T;
+      };
   id?: T;
   blockName?: T;
 }
@@ -1185,6 +1678,31 @@ export interface FormBlockSelect<T extends boolean = true> {
   form?: T;
   enableIntro?: T;
   introContent?: T;
+  settings?:
+    | T
+    | {
+        background?: T;
+        spacing?: T;
+        width?: T;
+        anchorId?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DividerBlock_select".
+ */
+export interface DividerBlockSelect<T extends boolean = true> {
+  showLine?: T;
+  settings?:
+    | T
+    | {
+        background?: T;
+        spacing?: T;
+        width?: T;
+        anchorId?: T;
+      };
   id?: T;
   blockName?: T;
 }
@@ -1691,6 +2209,35 @@ export interface Footer {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  /**
+   * Shown in the browser tab and search results after the page title
+   */
+  siteName: string;
+  /**
+   * Used when a page has no SEO image of its own (recommended 1200×630px)
+   */
+  defaultOGImage?: (number | null) | Media;
+  contact?: {
+    email?: string | null;
+    phone?: string | null;
+    address?: string | null;
+  };
+  socialLinks?:
+    | {
+        platform: 'facebook' | 'instagram' | 'linkedin' | 'youtube' | 'x';
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
 export interface HeaderSelect<T extends boolean = true> {
@@ -1729,6 +2276,31 @@ export interface FooterSelect<T extends boolean = true> {
               url?: T;
               label?: T;
             };
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  siteName?: T;
+  defaultOGImage?: T;
+  contact?:
+    | T
+    | {
+        email?: T;
+        phone?: T;
+        address?: T;
+      };
+  socialLinks?:
+    | T
+    | {
+        platform?: T;
+        url?: T;
         id?: T;
       };
   updatedAt?: T;

@@ -4,7 +4,8 @@ import type { Media, Page, Post, Config } from '../payload-types'
 
 import { mergeOpenGraph } from './mergeOpenGraph'
 import { getServerSideURL } from './getURL'
-import { defaultLocale, locales, swapLocale } from '@/i18n/locales'
+import { getCachedGlobal } from './getGlobals'
+import { defaultLocale, isLocale, locales, swapLocale } from '@/i18n/locales'
 
 const getImageURL = (image?: Media | Config['db']['defaultIDType'] | null) => {
   const serverUrl = getServerSideURL()
@@ -27,11 +28,14 @@ export const generateMeta = async (args: {
 }): Promise<Metadata> => {
   const { doc, pathname } = args
 
-  const ogImage = getImageURL(doc?.meta?.image)
+  const maybeLocale = pathname?.split('/')[1]
+  const locale = isLocale(maybeLocale) ? maybeLocale : defaultLocale
+  const siteSettings = await getCachedGlobal('site-settings', 1, locale)().catch(() => null)
+  const siteName = siteSettings?.siteName || 'Website'
 
-  const title = doc?.meta?.title
-    ? doc?.meta?.title + ' | Payload Website Template'
-    : 'Payload Website Template'
+  const ogImage = getImageURL(doc?.meta?.image ?? siteSettings?.defaultOGImage)
+
+  const title = doc?.meta?.title ? `${doc.meta.title} | ${siteName}` : siteName
 
   return {
     description: doc?.meta?.description,

@@ -1,0 +1,90 @@
+import type { GlobalConfig } from 'payload'
+
+import { revalidateSiteSettings } from './hooks/revalidateSiteSettings'
+
+export const SiteSettings: GlobalConfig = {
+  slug: 'site-settings',
+  label: { de: 'Website-Einstellungen', en: 'Site Settings' },
+  access: {
+    read: () => true,
+  },
+  fields: [
+    {
+      name: 'siteName',
+      type: 'text',
+      required: true,
+      defaultValue: 'Meine Website',
+      localized: true,
+      label: { de: 'Name der Website', en: 'Site Name' },
+      admin: {
+        description: {
+          de: 'Erscheint im Browser-Tab und in Suchergebnissen hinter dem Seitentitel',
+          en: 'Shown in the browser tab and search results after the page title',
+        },
+      },
+    },
+    {
+      name: 'defaultOGImage',
+      type: 'upload',
+      relationTo: 'media',
+      label: { de: 'Standard-Vorschaubild (Social Media)', en: 'Default OG Image' },
+      admin: {
+        description: {
+          de: 'Wird verwendet, wenn eine Seite kein eigenes SEO-Bild hat (empfohlen 1200×630px)',
+          en: 'Used when a page has no SEO image of its own (recommended 1200×630px)',
+        },
+      },
+    },
+    {
+      name: 'contact',
+      type: 'group',
+      label: { de: 'Kontaktdaten', en: 'Contact' },
+      fields: [
+        { name: 'email', type: 'email', label: { de: 'E-Mail', en: 'Email' } },
+        { name: 'phone', type: 'text', label: { de: 'Telefon', en: 'Phone' } },
+        {
+          name: 'address',
+          type: 'textarea',
+          localized: true,
+          label: { de: 'Adresse', en: 'Address' },
+        },
+      ],
+    },
+    {
+      name: 'socialLinks',
+      type: 'array',
+      label: { de: 'Social-Media-Profile', en: 'Social Links' },
+      labels: {
+        singular: { de: 'Profil', en: 'Profile' },
+        plural: { de: 'Profile', en: 'Profiles' },
+      },
+      admin: {
+        initCollapsed: true,
+      },
+      fields: [
+        {
+          name: 'platform',
+          type: 'select',
+          required: true,
+          label: { de: 'Plattform', en: 'Platform' },
+          options: [
+            { label: 'Facebook', value: 'facebook' },
+            { label: 'Instagram', value: 'instagram' },
+            { label: 'LinkedIn', value: 'linkedin' },
+            { label: 'YouTube', value: 'youtube' },
+            { label: 'X (Twitter)', value: 'x' },
+          ],
+        },
+        {
+          name: 'url',
+          type: 'text',
+          required: true,
+          label: { de: 'URL', en: 'URL' },
+        },
+      ],
+    },
+  ],
+  hooks: {
+    afterChange: [revalidateSiteSettings],
+  },
+}
