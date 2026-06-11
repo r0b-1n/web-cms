@@ -108,6 +108,10 @@ Ein Popup erscheint erst, wenn der Haken **Aktiv** gesetzt ist. Es wird höchste
 
 Unter **404-Protokoll** sehen Sie, welche nicht existierenden Adressen Besucher aufrufen. Bei häufigen Treffern: unter **Redirects** eine Weiterleitung zur richtigen Seite anlegen.
 
+## Stock-Bilder
+
+Im Admin-Menü unter **Stock-Bilder** suchen Sie frei lizenzierte Fotos (Openverse, kommerzielle Nutzung erlaubt). „Importieren" legt das Bild in der Medien-Bibliothek ab — Urheber und Lizenz stehen automatisch in der Bildunterschrift. Wichtig: Diese Attribution muss bei Verwendung des Bildes sichtbar bleiben (Bildunterschrift nicht löschen).
+
 ## Häufige Fragen
 
 **Etwas ist kaputt / sieht falsch aus?** Über „Versionen" den letzten funktionierenden Stand wiederherstellen.

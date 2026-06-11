@@ -48,6 +48,8 @@ export default async function RootLayout({ children, params }: Args) {
   const popups = await getCachedPopups(locale)().catch(() => [])
   const privacyHref = pageHref(siteSettings?.legal?.privacyPage, locale)
   const gaMeasurementId = siteSettings?.tracking?.gaMeasurementId
+  const headSnippet = siteSettings?.codeSnippets?.head
+  const bodyEndSnippet = siteSettings?.codeSnippets?.bodyEnd
 
   // Maintenance mode: anonymous visitors get a splash; logged-in users and
   // draft previews keep seeing the site. Auth is only checked when enabled.
@@ -119,6 +121,7 @@ export default async function RootLayout({ children, params }: Args) {
         </noscript>
       </head>
       <body>
+        {headSnippet && <div dangerouslySetInnerHTML={{ __html: headSnippet }} hidden />}
         <script
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
           type="application/ld+json"
@@ -143,6 +146,7 @@ export default async function RootLayout({ children, params }: Args) {
           {gaMeasurementId && <GoogleAnalytics measurementId={gaMeasurementId} />}
           {popups.length > 0 && <PopupRenderer locale={locale} popups={popups} />}
         </Providers>
+        {bodyEndSnippet && <div dangerouslySetInnerHTML={{ __html: bodyEndSnippet }} hidden />}
       </body>
     </html>
   )

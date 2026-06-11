@@ -19,6 +19,7 @@ import { Users } from './collections/Users'
 import { Footer } from './Footer/config'
 import { Header } from './Header/config'
 import { SiteSettings } from './globals/SiteSettings/config'
+import { stockImport } from './endpoints/stockImport'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
@@ -31,6 +32,15 @@ export default buildConfig({
   admin: {
     importMap: {
       baseDir: path.resolve(dirname),
+    },
+    components: {
+      afterNavLinks: ['/components/admin/StockImagesNavLink#StockImagesNavLink'],
+      views: {
+        stockImages: {
+          Component: '/components/admin/StockImagesView#StockImagesView',
+          path: '/stock-bilder',
+        },
+      },
     },
     user: Users.slug,
     livePreview: {
@@ -93,6 +103,7 @@ export default buildConfig({
     : {}),
   collections: [Pages, Posts, Media, Categories, Templates, Popups, Users, ActivityLog, NotFoundLog],
   cors: [getServerSideURL()].filter(Boolean),
+  endpoints: [stockImport],
   globals: [Header, Footer, SiteSettings],
   plugins,
   secret: process.env.PAYLOAD_SECRET,

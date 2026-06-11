@@ -4206,6 +4206,16 @@ export interface SiteSetting {
      */
     gaMeasurementId?: string | null;
   };
+  codeSnippets?: {
+    /**
+     * Caution: rendered unfiltered on every page. Tracking scripts belong in the consent flow, not here.
+     */
+    head?: string | null;
+    /**
+     * Caution: rendered unfiltered on every page.
+     */
+    bodyEnd?: string | null;
+  };
   socialLinks?:
     | {
         platform: 'facebook' | 'instagram' | 'linkedin' | 'youtube' | 'x';
@@ -4292,6 +4302,12 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | T
     | {
         gaMeasurementId?: T;
+      };
+  codeSnippets?:
+    | T
+    | {
+        head?: T;
+        bodyEnd?: T;
       };
   socialLinks?:
     | T

@@ -1,5 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
+import { isAdminFieldLevel } from '@/access/isAdmin'
 import { logGlobalChange } from '@/utilities/logActivity'
 import { revalidateSiteSettings } from './hooks/revalidateSiteSettings'
 
@@ -121,6 +122,45 @@ export const SiteSettings: GlobalConfig = {
             description: {
               de: 'Format "G-XXXXXXXXXX". Leer lassen = kein Analytics. Lädt erst nach Einwilligung im Cookie-Banner.',
               en: 'Format "G-XXXXXXXXXX". Empty = no analytics. Loads only after consent.',
+            },
+          },
+        },
+      ],
+    },
+    {
+      name: 'codeSnippets',
+      type: 'group',
+      label: { de: 'Code-Snippets (nur Administratoren)', en: 'Code snippets (admins only)' },
+      fields: [
+        {
+          name: 'head',
+          type: 'code',
+          label: { de: 'Code am Seitenanfang', en: 'Code at top of page' },
+          access: {
+            create: isAdminFieldLevel,
+            update: isAdminFieldLevel,
+          },
+          admin: {
+            language: 'html',
+            description: {
+              de: 'Achtung: wird ungefiltert auf jeder Seite ausgegeben. Tracking-Skripte gehören in den Consent-Flow (Statistik/Tracking), nicht hierher.',
+              en: 'Caution: rendered unfiltered on every page. Tracking scripts belong in the consent flow, not here.',
+            },
+          },
+        },
+        {
+          name: 'bodyEnd',
+          type: 'code',
+          label: { de: 'Code vor </body>', en: 'Code before </body>' },
+          access: {
+            create: isAdminFieldLevel,
+            update: isAdminFieldLevel,
+          },
+          admin: {
+            language: 'html',
+            description: {
+              de: 'Achtung: wird ungefiltert auf jeder Seite ausgegeben.',
+              en: 'Caution: rendered unfiltered on every page.',
             },
           },
         },
