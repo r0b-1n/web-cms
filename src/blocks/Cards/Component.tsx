@@ -5,6 +5,7 @@ import type { Media as MediaType, Page, Post } from '@/payload-types'
 import { Media } from '@/components/Media'
 import { CMSLink } from '@/components/Link'
 import { cn } from '@/utilities/ui'
+import { cardStyleClasses, type CardStyleToken } from '@/design/tokens'
 
 type LinkType = {
   type?: 'custom' | 'reference' | null
@@ -30,6 +31,7 @@ type CardType = {
 type Props = {
   columns?: '2' | '3' | '4' | null
   cards?: CardType[] | null
+  cardStyle?: CardStyleToken | null
   disableInnerContainer?: boolean
   locale?: string
 }
@@ -41,7 +43,7 @@ const columnClasses: Record<'2' | '3' | '4', string> = {
 }
 
 export const CardsBlock: React.FC<Props> = (props) => {
-  const { columns, cards } = props
+  const { columns, cards, cardStyle } = props
 
   return (
     <div className={cn('grid gap-8 sm:grid-cols-2', columnClasses[columns || '3'])}>
@@ -50,7 +52,7 @@ export const CardsBlock: React.FC<Props> = (props) => {
 
         return (
           <div
-            className="border border-border rounded-lg overflow-hidden bg-card flex flex-col"
+            className={cn(cardStyleClasses[cardStyle ?? 'default'], 'overflow-hidden', 'flex flex-col')}
             key={index}
           >
             {image && <Media imgClassName="w-full" resource={image} />}

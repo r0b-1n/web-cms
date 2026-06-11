@@ -14,6 +14,9 @@ export const dictionary: Record<
     posts: string
     search: string
     searchPlaceholder: string
+    sliderGoTo: string
+    sliderNext: string
+    sliderPrev: string
   }
 > = {
   de: {
@@ -26,6 +29,9 @@ export const dictionary: Record<
     posts: 'News',
     search: 'Suche',
     searchPlaceholder: 'Suchen …',
+    sliderGoTo: 'Zu Folie wechseln',
+    sliderNext: 'Nächste Folie',
+    sliderPrev: 'Vorherige Folie',
   },
   en: {
     allPosts: 'All posts',
@@ -37,6 +43,9 @@ export const dictionary: Record<
     posts: 'News',
     search: 'Search',
     searchPlaceholder: 'Search …',
+    sliderGoTo: 'Go to slide',
+    sliderNext: 'Next slide',
+    sliderPrev: 'Previous slide',
   },
   fr: {
     allPosts: 'Tous les articles',
@@ -48,5 +57,8 @@ export const dictionary: Record<
     posts: 'Actualités',
     search: 'Recherche',
     searchPlaceholder: 'Rechercher …',
+    sliderGoTo: 'Aller à la diapositive',
+    sliderNext: 'Diapositive suivante',
+    sliderPrev: 'Diapositive précédente',
   },
 }

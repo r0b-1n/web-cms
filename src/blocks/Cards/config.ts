@@ -2,6 +2,7 @@ import type { Block, Field } from 'payload'
 
 import { link } from '@/fields/link'
 import { blockSettings } from '@/fields/blockSettings'
+import { cardStyle } from '@/fields/cardStyle'
 
 const cardFields: Field[] = [
   {
@@ -72,6 +73,7 @@ export const Cards: Block = {
       },
       fields: cardFields,
     },
+    cardStyle,
     blockSettings,
   ],
   labels: {

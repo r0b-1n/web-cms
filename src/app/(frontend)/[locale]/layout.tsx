@@ -45,6 +45,10 @@ export default async function RootLayout({ children, params }: Args) {
       <head>
         <link href="/favicon.ico" rel="icon" sizes="32x32" />
         <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+        {/* Without JS the scroll-reveal classes must never hide content */}
+        <noscript>
+          <style>{`.reveal-fade,.reveal-slide-up{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
       </head>
       <body>
         <Providers>

@@ -221,3 +221,49 @@
   }
 }
 
+/* Scroll-reveal (BlockWrapper "Animation beim Scrollen").
+   Hiding rules only exist under no-preference, so reduced-motion users
+   never get hidden content. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-fade {
+    opacity: 0;
+    transition: opacity 0.6s ease-out;
+  }
+  .reveal-slide-up {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition:
+      opacity 0.6s ease-out,
+      transform 0.6s ease-out;
+  }
+  .reveal-fade.is-revealed,
+  .reveal-slide-up.is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Logo marquee (LogoMarquee block) — pure CSS, pauses on hover */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+  .marquee-track > [aria-hidden='true'] {
+    display: none;
+  }
+}
+
