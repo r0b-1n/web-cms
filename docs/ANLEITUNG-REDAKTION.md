@@ -1,0 +1,75 @@
+# Anleitung für die Redaktion (Marketing)
+
+Diese Anleitung erklärt, wie Sie die Website pflegen. Sie brauchen dafür keine Programmierkenntnisse.
+
+## Anmelden
+
+1. Öffnen Sie `https://<ihre-domain>/admin` im Browser.
+2. Melden Sie sich mit Ihrer E-Mail-Adresse und Ihrem Passwort an.
+
+## Eine Seite erstellen
+
+1. Klicken Sie links auf **Seiten** → **Neu erstellen**.
+2. Geben Sie einen **Titel** ein. Die URL (der „Slug") wird automatisch daraus erzeugt.
+3. Wählen Sie im Reiter **Hero** die Kopfbereich-Variante (Groß mit Bild, Klein nur Text, oder Ohne).
+4. Im Reiter **Inhalt** bauen Sie die Seite aus Blöcken zusammen:
+   - **Block hinzufügen** klicken und einen Block-Typ wählen (Text, Bild + Text, Karten-Raster, Galerie, Akkordeon, Zitat, Logo-Leiste, Call-to-Action, News-Liste, Formular, Trennlinie …).
+   - Blöcke lassen sich per **Ziehen** umsortieren und über das Drei-Punkte-Menü duplizieren oder löschen.
+5. Jeder Block hat unten eine **Design**-Gruppe: Hintergrundfarbe (aus der Firmen-Farbpalette), Abstand, Inhaltsbreite und optional eine Anker-ID für Sprungmarken. Die Voreinstellungen passen meistens — Sie müssen hier nichts ändern.
+
+## Live-Vorschau
+
+Klicken Sie oben auf das **Vorschau-Symbol**: Sie sehen die Seite live, während Sie tippen — auch in Handy- und Tablet-Ansicht. Nichts davon ist öffentlich, bis Sie veröffentlichen.
+
+## Speichern, Veröffentlichen, Zurückziehen
+
+- **Als Entwurf speichern**: Änderungen werden gesichert, sind aber nicht öffentlich. Das passiert beim Tippen auch automatisch.
+- **Veröffentlichen**: Die Seite geht live.
+- **Geplant veröffentlichen**: Über den Pfeil neben „Veröffentlichen" können Sie Datum und Uhrzeit festlegen.
+- **Versionen**: Unter „Versionen" können Sie jeden früheren Stand ansehen und wiederherstellen.
+
+## Sprachen (Deutsch / Englisch / Französisch)
+
+- Oben im Bearbeitungsfenster wählen Sie die **Sprache** aus.
+- Jede Sprache hat eigene Texte, eigene Blöcke und eine eigene URL (z.B. `/de/ueber-uns`, `/en/about-us`).
+- Deutsch ist die Hauptsprache: Was nicht übersetzt ist, zeigt automatisch den deutschen Inhalt.
+
+## News-Beiträge
+
+1. **News** → **Neu erstellen**: Titel, Beitragsbild, Inhalt.
+2. Ordnen Sie **Kategorien** zu (unter Meta). Kategorien verwalten Sie unter **Kategorien**.
+3. Auf Seiten können Sie den Block **News-Liste** einfügen, um aktuelle Beiträge automatisch anzuzeigen.
+
+## Navigation und Footer
+
+- **Navigation (Header)**: Menüpunkte der Hauptnavigation — pro Sprache pflegbar.
+- **Footer**: Links in der Fußzeile.
+- **Website-Einstellungen**: Name der Website, Standard-Vorschaubild für Social Media, Kontaktdaten, Social-Media-Profile.
+
+## Formulare
+
+1. Unter **Formulare** → **Neu erstellen** bauen Sie ein Formular aus Feldern zusammen (Text, E-Mail, Auswahl …).
+2. Legen Sie die Bestätigungsnachricht und die E-Mail-Empfänger fest.
+3. Fügen Sie das Formular auf einer Seite über den Block **Formular** ein.
+4. Eingegangene Anfragen finden Sie unter **Formular-Einsendungen** — zusätzlich kommt eine E-Mail.
+
+## Medien
+
+- Unter **Medien** laden Sie Bilder hoch (Ordner zum Sortieren sind möglich).
+- Bitte **Alternativtext** ausfüllen (Barrierefreiheit + Google) und keine riesigen Originaldateien hochladen — Fotos vorher auf ca. 2000px Breite verkleinern.
+
+## SEO
+
+Jede Seite/jeder Beitrag hat einen **SEO**-Reiter: Titel und Beschreibung für Google, Vorschaubild für Social Media. Die Felder lassen sich automatisch generieren und dann anpassen.
+
+## Weiterleitungen
+
+Wenn sich eine URL ändert, legen Sie unter **Redirects** eine Weiterleitung von der alten zur neuen Adresse an — so bleiben Google-Treffer und verlinkte Seiten funktionsfähig.
+
+## Häufige Fragen
+
+**Etwas ist kaputt / sieht falsch aus?** Über „Versionen" den letzten funktionierenden Stand wiederherstellen.
+
+**Ich brauche einen neuen Block-Typ (z.B. Slider)?** Kurzes Ticket an die Entwicklung — neue Blöcke sind kleine Erweiterungen, keine Großprojekte.
+
+**Zwei Personen, eine Seite?** Das System sperrt Dokumente, die gerade von jemand anderem bearbeitet werden.
