@@ -2,10 +2,16 @@ import type { CollectionConfig } from 'payload'
 
 import { anyone } from '../access/anyone'
 import { authenticated } from '../access/authenticated'
+import { logChange, logDelete } from '../utilities/logActivity'
 import { slugField } from 'payload'
 
 export const Categories: CollectionConfig = {
   slug: 'categories',
+  trash: true,
+  hooks: {
+    afterChange: [logChange('categories')],
+    afterDelete: [logDelete('categories')],
+  },
   labels: {
     singular: { de: 'Kategorie', en: 'Category' },
     plural: { de: 'Kategorien', en: 'Categories' },

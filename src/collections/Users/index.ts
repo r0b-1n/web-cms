@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { authenticated } from '../../access/authenticated'
 import { isAdmin, isAdminFieldLevel, isAdminOrSelf } from '../../access/isAdmin'
+import { logActivity, logChange, logDelete } from '../../utilities/logActivity'
 
 export const Users: CollectionConfig = {
   slug: 'users',
@@ -21,6 +22,22 @@ export const Users: CollectionConfig = {
     useAsTitle: 'name',
   },
   auth: true,
+  hooks: {
+    afterChange: [logChange('users', 'email')],
+    afterDelete: [logDelete('users', 'email')],
+    afterLogin: [
+      async ({ req, user }) => {
+        req.user = user
+        await logActivity(req, {
+          action: 'login',
+          collectionSlug: 'users',
+          docId: user?.id,
+          docTitle: user?.email,
+        })
+        return user
+      },
+    ],
+  },
   fields: [
     {
       name: 'name',

@@ -32,6 +32,7 @@ import { slugField } from 'payload'
 import { populatePublishedAt } from '../../hooks/populatePublishedAt'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 import { computePagePath } from './hooks/computePagePath'
+import { logChange, logDelete } from '../../utilities/logActivity'
 import { resavePathsAcrossLocales } from './hooks/resavePathsAcrossLocales'
 import { revalidateDelete, revalidatePage } from './hooks/revalidatePage'
 
@@ -45,6 +46,7 @@ import {
 
 export const Pages: CollectionConfig<'pages'> = {
   slug: 'pages',
+  trash: true,
   labels: {
     singular: { de: 'Seite', en: 'Page' },
     plural: { de: 'Seiten', en: 'Pages' },
@@ -209,9 +211,9 @@ export const Pages: CollectionConfig<'pages'> = {
     },
   ],
   hooks: {
-    afterChange: [resavePathsAcrossLocales, revalidatePage],
+    afterChange: [resavePathsAcrossLocales, revalidatePage, logChange('pages')],
     beforeChange: [populatePublishedAt, computePagePath],
-    afterDelete: [revalidateDelete],
+    afterDelete: [revalidateDelete, logDelete('pages')],
   },
   versions: {
     drafts: {

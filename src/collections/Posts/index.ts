@@ -17,6 +17,7 @@ import { MediaBlock } from '../../blocks/MediaBlock/config'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 import { populateAuthors } from './hooks/populateAuthors'
 import { revalidateDelete, revalidatePost } from './hooks/revalidatePost'
+import { logChange, logDelete } from '../../utilities/logActivity'
 
 import {
   MetaDescriptionField,
@@ -29,6 +30,7 @@ import { slugField } from 'payload'
 
 export const Posts: CollectionConfig<'posts'> = {
   slug: 'posts',
+  trash: true,
   labels: {
     singular: { de: 'News-Beitrag', en: 'Post' },
     plural: { de: 'News', en: 'Posts' },
@@ -233,9 +235,9 @@ export const Posts: CollectionConfig<'posts'> = {
     slugField({ localized: true }),
   ],
   hooks: {
-    afterChange: [revalidatePost],
+    afterChange: [revalidatePost, logChange('posts')],
     afterRead: [populateAuthors],
-    afterDelete: [revalidateDelete],
+    afterDelete: [revalidateDelete, logDelete('posts')],
   },
   versions: {
     drafts: {

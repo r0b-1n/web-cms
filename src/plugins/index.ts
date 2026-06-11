@@ -10,6 +10,8 @@ import { FixedToolbarFeature, HeadingFeature, lexicalEditor } from '@payloadcms/
 import { searchFields } from '@/search/fieldOverrides'
 import { beforeSyncWithSearch } from '@/search/beforeSync'
 
+import { payloadTotp } from 'payload-totp'
+
 import { Page, Post } from '@/payload-types'
 import { getServerSideURL } from '@/utilities/getURL'
 
@@ -104,5 +106,13 @@ export const plugins: Plugin[] = [
         return [...defaultFields, ...searchFields]
       },
     },
+  }),
+  // 2FA — must stay LAST in this array. Optional per user; users enable it
+  // in their account settings. The access wrapper is disabled because it
+  // would also gate anonymous published-content reads (public website);
+  // TOTP still protects the admin UI login flow.
+  payloadTotp({
+    collection: 'users',
+    disableAccessWrapper: true,
   }),
 ]

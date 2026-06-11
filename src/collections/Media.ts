@@ -10,17 +10,23 @@ import { fileURLToPath } from 'url'
 
 import { anyone } from '../access/anyone'
 import { authenticated } from '../access/authenticated'
+import { logChange, logDelete } from '../utilities/logActivity'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 export const Media: CollectionConfig = {
   slug: 'media',
+  trash: true,
   labels: {
     singular: { de: 'Medien-Datei', en: 'Media' },
     plural: { de: 'Medien', en: 'Media' },
   },
   folders: true,
+  hooks: {
+    afterChange: [logChange('media', 'filename')],
+    afterDelete: [logDelete('media', 'filename')],
+  },
   access: {
     create: authenticated,
     delete: authenticated,

@@ -1,5 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
+import { logGlobalChange } from '@/utilities/logActivity'
 import { revalidateSiteSettings } from './hooks/revalidateSiteSettings'
 
 export const SiteSettings: GlobalConfig = {
@@ -134,6 +135,6 @@ export const SiteSettings: GlobalConfig = {
     },
   ],
   hooks: {
-    afterChange: [revalidateSiteSettings],
+    afterChange: [revalidateSiteSettings, logGlobalChange('site-settings')],
   },
 }
