@@ -6,13 +6,22 @@ import type { Locale } from '@/i18n/locales'
 
 import { CMSLink } from '@/components/Link'
 import { Logo } from '@/components/Logo/Logo'
+import { CookieSettingsTrigger } from '@/consent/CookieSettingsTrigger'
+import { dictionary } from '@/i18n/dictionary'
+import { pageHref } from '@/utilities/pageHref'
 
 export async function Footer({ locale }: { locale: Locale }) {
   const footerData = await getCachedGlobal('footer', 1, locale)()
-  const siteSettings = await getCachedGlobal('site-settings', 0, locale)().catch(() => null)
+  const siteSettings = await getCachedGlobal('site-settings', 1, locale)().catch(() => null)
 
   const navItems = footerData?.navItems || []
   const socialLinks = siteSettings?.socialLinks || []
+  const t = dictionary[locale]
+
+  const legalLinks = [
+    { href: pageHref(siteSettings?.legal?.imprintPage, locale), label: 'Impressum' },
+    { href: pageHref(siteSettings?.legal?.privacyPage, locale), label: t.consentPrivacyLink },
+  ].filter((l): l is { href: string; label: string } => Boolean(l.href))
 
   const platformNames: Record<string, string> = {
     facebook: 'Facebook',
@@ -50,6 +59,14 @@ export async function Footer({ locale }: { locale: Locale }) {
               ))}
             </nav>
           )}
+          <nav className="flex flex-wrap gap-4 text-sm">
+            {legalLinks.map(({ href, label }) => (
+              <Link className="text-white opacity-80 hover:opacity-100" href={href} key={href}>
+                {label}
+              </Link>
+            ))}
+            <CookieSettingsTrigger className="text-white opacity-80 hover:opacity-100" />
+          </nav>
         </div>
       </div>
     </footer>

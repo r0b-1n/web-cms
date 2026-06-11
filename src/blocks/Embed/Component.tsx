@@ -1,8 +1,7 @@
 import React from 'react'
 
-import { cn } from '@/utilities/ui'
-
 import { resolveEmbed } from './providers'
+import { EmbedFacade } from './Component.client'
 
 type Props = {
   url: string
@@ -18,9 +17,14 @@ const ASPECT_CLASSES: Record<'16-9' | '4-3' | '1-1', string> = {
   '1-1': 'aspect-square',
 }
 
-// TODO (backlog): click-to-consent facade — render a static preview and only
-// load the iframe after explicit user consent.
-export const EmbedBlock: React.FC<Props> = ({ url, title, aspectRatio }) => {
+const PROVIDER_NAMES: Record<string, string> = {
+  youtube: 'YouTube',
+  vimeo: 'Vimeo',
+  maps: 'Google Maps',
+  generic: 'einen externen Anbieter',
+}
+
+export const EmbedBlock: React.FC<Props> = ({ url, title, aspectRatio, locale }) => {
   const resolved = resolveEmbed(url)
 
   if (!resolved) {
@@ -33,17 +37,17 @@ export const EmbedBlock: React.FC<Props> = ({ url, title, aspectRatio }) => {
 
   const aspectClass = ASPECT_CLASSES[aspectRatio || '16-9']
 
+  // GDPR two-click facade: the iframe (and therefore any request to the
+  // provider) only loads after explicit consent — either per click or via
+  // the "external media" category in the consent banner.
   return (
-    <div className={cn(aspectClass, 'overflow-hidden rounded-lg border border-border')}>
-      <iframe
-        src={resolved.src}
-        title={title}
-        loading="lazy"
-        allowFullScreen
-        referrerPolicy="strict-origin-when-cross-origin"
-        className="h-full w-full"
-        {...(resolved.kind === 'generic' ? { sandbox: 'allow-scripts allow-same-origin' } : {})}
-      />
-    </div>
+    <EmbedFacade
+      aspectClass={aspectClass}
+      kind={resolved.kind}
+      locale={locale}
+      providerName={PROVIDER_NAMES[resolved.kind] ?? PROVIDER_NAMES.generic}
+      src={resolved.src}
+      title={title}
+    />
   )
 }

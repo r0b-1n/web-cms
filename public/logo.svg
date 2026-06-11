@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="193" height="34" viewBox="0 0 193 34">
+  <!-- Platzhalter-Logo — durch das finale CI-Logo ersetzen (gleiche Datei überschreiben) -->
+  <rect x="1" y="1" width="32" height="32" rx="6" fill="currentColor" opacity="0.9"/>
+  <text x="17" y="23" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="white">F</text>
+  <text x="42" y="23" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="currentColor">Firmenlogo</text>
+</svg>

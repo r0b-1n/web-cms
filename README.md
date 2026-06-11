@@ -55,6 +55,17 @@ dann `npm run generate:types`.
 
 Der erste registrierte Benutzer wird automatisch `admin`.
 
+## DSGVO
+
+**Technisch abgedeckt:** self-hosted (keine US-Cloud), Fonts lokal (next/font), eigenes Consent-System (`src/consent/` — gleichwertige Buttons, granular, Widerruf über Footer), Google Analytics lädt nur nach Einwilligung (Consent Mode v2, Defaults denied, `anonymize_ip`), Embeds als Zwei-Klick-Lösung (`src/blocks/Embed/Component.client.tsx`), Pflicht-Datenschutz-Checkbox unter Formularen, Impressum/Datenschutz-Links automatisch im Footer (Website-Einstellungen → Rechtliches).
+
+**Organisatorisch noch zu erledigen (nicht Code):**
+- Inhalte für Impressum + Datenschutzerklärung (Anwalt/Datenschutzbeauftragter); GA, Formulare, Embeds, Server-Logs dort beschreiben
+- ⚠️ Formular-Einsendungen: keine Auto-Löschung aktiviert (bewusste Entscheidung) → manuelle Löschroutine etablieren und Frist in der Datenschutzerklärung nennen (Speicherbegrenzung Art. 5 (1) e DSGVO)
+- AVV mit dem SMTP-Anbieter abschließen; Google-Analytics-Datenverarbeitungsbedingungen akzeptieren
+- Caddy-Zugriffslogs: Aufbewahrung kurz halten bzw. IPs nicht loggen
+- CustomHtml-Block: Richtlinie, dass darüber keine Tracking-Skripte am Consent vorbei eingebaut werden
+
 ## Produktion (eigener Server)
 
 ```bash

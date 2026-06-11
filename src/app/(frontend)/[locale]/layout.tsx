@@ -16,6 +16,10 @@ import { notFound } from 'next/navigation'
 import '../globals.css'
 import { getServerSideURL } from '@/utilities/getURL'
 import { isLocale, locales } from '@/i18n/locales'
+import { getCachedGlobal } from '@/utilities/getGlobals'
+import { pageHref } from '@/utilities/pageHref'
+import { ConsentBanner } from '@/consent/ConsentBanner'
+import { GoogleAnalytics } from '@/consent/GoogleAnalytics'
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }))
@@ -34,6 +38,10 @@ export default async function RootLayout({ children, params }: Args) {
   }
 
   const { isEnabled } = await draftMode()
+
+  const siteSettings = await getCachedGlobal('site-settings', 1, locale)().catch(() => null)
+  const privacyHref = pageHref(siteSettings?.legal?.privacyPage, locale)
+  const gaMeasurementId = siteSettings?.tracking?.gaMeasurementId
 
   return (
     <html
@@ -61,6 +69,8 @@ export default async function RootLayout({ children, params }: Args) {
           <Header locale={locale} />
           {children}
           <Footer locale={locale} />
+          <ConsentBanner privacyHref={privacyHref} />
+          {gaMeasurementId && <GoogleAnalytics measurementId={gaMeasurementId} />}
         </Providers>
       </body>
     </html>

@@ -63,6 +63,14 @@ export const plugins: Plugin[] = [
     fields: {
       payment: false,
     },
+    formSubmissionOverrides: {
+      admin: {
+        description: {
+          de: 'DSGVO-Hinweis: Einsendungen enthalten personenbezogene Daten. Erledigte Anfragen regelmäßig löschen (Speicherbegrenzung, Art. 5 DSGVO) — Frist laut Datenschutzerklärung.',
+          en: 'GDPR: submissions contain personal data. Delete handled requests regularly per your privacy policy retention period.',
+        },
+      },
+    },
     formOverrides: {
       fields: ({ defaultFields }) => {
         return defaultFields.map((field) => {

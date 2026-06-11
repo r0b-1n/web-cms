@@ -51,6 +51,55 @@ export const SiteSettings: GlobalConfig = {
       ],
     },
     {
+      name: 'legal',
+      type: 'group',
+      label: { de: 'Rechtliches', en: 'Legal' },
+      fields: [
+        {
+          name: 'imprintPage',
+          type: 'relationship',
+          relationTo: 'pages',
+          label: { de: 'Impressum-Seite', en: 'Imprint page' },
+          admin: {
+            description: {
+              de: 'Wird automatisch im Footer verlinkt. Als normale Seite anlegen und hier auswählen.',
+              en: 'Linked automatically in the footer.',
+            },
+          },
+        },
+        {
+          name: 'privacyPage',
+          type: 'relationship',
+          relationTo: 'pages',
+          label: { de: 'Datenschutzerklärung-Seite', en: 'Privacy policy page' },
+          admin: {
+            description: {
+              de: 'Wird im Footer, im Cookie-Banner und unter Formularen verlinkt.',
+              en: 'Linked in footer, consent banner and below forms.',
+            },
+          },
+        },
+      ],
+    },
+    {
+      name: 'tracking',
+      type: 'group',
+      label: { de: 'Statistik / Tracking', en: 'Tracking' },
+      fields: [
+        {
+          name: 'gaMeasurementId',
+          type: 'text',
+          label: { de: 'Google-Analytics-Mess-ID', en: 'Google Analytics Measurement ID' },
+          admin: {
+            description: {
+              de: 'Format "G-XXXXXXXXXX". Leer lassen = kein Analytics. Lädt erst nach Einwilligung im Cookie-Banner.',
+              en: 'Format "G-XXXXXXXXXX". Empty = no analytics. Loads only after consent.',
+            },
+          },
+        },
+      ],
+    },
+    {
       name: 'socialLinks',
       type: 'array',
       label: { de: 'Social-Media-Profile', en: 'Social Links' },

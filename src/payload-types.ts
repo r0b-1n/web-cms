@@ -1726,6 +1726,8 @@ export interface Redirect {
   createdAt: string;
 }
 /**
+ * GDPR: submissions contain personal data. Delete handled requests regularly per your privacy policy retention period.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "form-submissions".
  */
@@ -3346,6 +3348,22 @@ export interface SiteSetting {
     phone?: string | null;
     address?: string | null;
   };
+  legal?: {
+    /**
+     * Linked automatically in the footer.
+     */
+    imprintPage?: (number | null) | Page;
+    /**
+     * Linked in footer, consent banner and below forms.
+     */
+    privacyPage?: (number | null) | Page;
+  };
+  tracking?: {
+    /**
+     * Format "G-XXXXXXXXXX". Empty = no analytics. Loads only after consent.
+     */
+    gaMeasurementId?: string | null;
+  };
   socialLinks?:
     | {
         platform: 'facebook' | 'instagram' | 'linkedin' | 'youtube' | 'x';
@@ -3415,6 +3433,17 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         email?: T;
         phone?: T;
         address?: T;
+      };
+  legal?:
+    | T
+    | {
+        imprintPage?: T;
+        privacyPage?: T;
+      };
+  tracking?:
+    | T
+    | {
+        gaMeasurementId?: T;
       };
   socialLinks?:
     | T

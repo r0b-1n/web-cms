@@ -66,6 +66,16 @@ Jede Seite/jeder Beitrag hat einen **SEO**-Reiter: Titel und Beschreibung für G
 
 Wenn sich eine URL ändert, legen Sie unter **Redirects** eine Weiterleitung von der alten zur neuen Adresse an — so bleiben Google-Treffer und verlinkte Seiten funktionsfähig.
 
+## Datenschutz (DSGVO)
+
+**Impressum & Datenschutzerklärung verknüpfen:** Beide als normale Seiten anlegen, dann unter **Website-Einstellungen → Rechtliches** auswählen. Sie erscheinen automatisch im Footer; die Datenschutzerklärung wird zusätzlich im Cookie-Banner und unter jedem Formular verlinkt.
+
+**Cookie-Banner & Google Analytics:** Unter **Website-Einstellungen → Statistik/Tracking** die Google-Analytics-Mess-ID (Format `G-XXXXXXXXXX`) eintragen. Analytics lädt erst, nachdem Besucher im Cookie-Banner zugestimmt haben — das passiert automatisch, Sie müssen nichts weiter tun. Feld leer = kein Analytics, der Banner bleibt trotzdem (wegen externer Medien) aktiv.
+
+**Videos & Karten (Embed-Block):** Externe Inhalte laden erst nach Klick des Besuchers („Zwei-Klick-Lösung") oder wenn er „Externe Medien" im Cookie-Banner erlaubt hat. Das ist Absicht — bitte nicht umgehen.
+
+**Formular-Einsendungen regelmäßig löschen:** Einsendungen enthalten personenbezogene Daten. Erledigte Anfragen unter **Formular-Einsendungen** löschen (mehrere auswählen → Löschen). Die Frist, die in der Datenschutzerklärung steht, muss eingehalten werden — am besten als monatliche Routine.
+
 ## Häufige Fragen
 
 **Etwas ist kaputt / sieht falsch aus?** Über „Versionen" den letzten funktionierenden Stand wiederherstellen.
