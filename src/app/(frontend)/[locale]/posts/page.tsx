@@ -8,6 +8,7 @@ import { getPayload } from 'payload'
 import React from 'react'
 import PageClient from './page.client'
 import { isLocale, locales } from '@/i18n/locales'
+import { dictionary } from '@/i18n/dictionary'
 
 export const dynamic = 'force-static'
 export const revalidate = 600
@@ -44,7 +45,7 @@ export default async function Page({ params: paramsPromise }: Args) {
       <PageClient />
       <div className="container mb-16">
         <div className="prose dark:prose-invert max-w-none">
-          <h1>Posts</h1>
+          <h1>{dictionary[locale].posts}</h1>
         </div>
       </div>
 
@@ -68,8 +69,9 @@ export default async function Page({ params: paramsPromise }: Args) {
   )
 }
 
-export function generateMetadata(): Metadata {
+export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
+  const { locale } = await paramsPromise
   return {
-    title: `Payload Website Template Posts`,
+    title: isLocale(locale) ? dictionary[locale].posts : 'News',
   }
 }

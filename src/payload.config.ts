@@ -1,4 +1,5 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { de } from '@payloadcms/translations/languages/de'
 import { en } from '@payloadcms/translations/languages/en'
 import sharp from 'sharp'
@@ -76,6 +77,24 @@ export default buildConfig({
       connectionString: process.env.DATABASE_URL,
     },
   }),
+  // Form emails go through the company SMTP relay; without SMTP_HOST
+  // (local dev) Payload logs emails to the console instead of sending.
+  ...(process.env.SMTP_HOST
+    ? {
+        email: nodemailerAdapter({
+          defaultFromAddress: process.env.EMAIL_FROM || 'noreply@example.com',
+          defaultFromName: process.env.EMAIL_FROM_NAME || 'Website',
+          transportOptions: {
+            host: process.env.SMTP_HOST,
+            port: Number(process.env.SMTP_PORT || 587),
+            secure: process.env.SMTP_SECURE === 'true',
+            ...(process.env.SMTP_USER
+              ? { auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } }
+              : {}),
+          },
+        }),
+      }
+    : {}),
   collections: [Pages, Posts, Media, Categories, Users],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer, SiteSettings],
@@ -102,5 +121,14 @@ export default buildConfig({
       },
     },
     tasks: [],
+    // Self-hosted always-on process: run queued jobs (e.g. scheduled
+    // publishing) every minute without an external cron.
+    autoRun: [
+      {
+        cron: '* * * * *',
+        queue: 'default',
+      },
+    ],
+    shouldAutoRun: () => true,
   },
 })

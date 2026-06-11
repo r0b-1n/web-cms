@@ -45,9 +45,17 @@ export const FormBlock: React.FC<
   const [hasSubmitted, setHasSubmitted] = useState<boolean>()
   const [error, setError] = useState<{ message: string; status?: string } | undefined>()
   const router = useRouter()
+  // Honeypot: hidden field humans never fill — bots do
+  const honeypotRef = React.useRef<HTMLInputElement>(null)
 
   const onSubmit = useCallback(
     (data: FormFieldBlock[]) => {
+      // Spam protection: silently pretend success without sending
+      if (honeypotRef.current?.value) {
+        setHasSubmitted(true)
+        return
+      }
+
       let loadingTimerID: ReturnType<typeof setTimeout>
       const submitForm = async () => {
         setError(undefined)
@@ -127,6 +135,16 @@ export const FormBlock: React.FC<
           {error && <div>{`${error.status || '500'}: ${error.message || ''}`}</div>}
           {!hasSubmitted && (
             <form id={formID} onSubmit={handleSubmit(onSubmit)}>
+              {/* Honeypot — visually hidden, not part of the form schema */}
+              <input
+                aria-hidden="true"
+                autoComplete="off"
+                className="hidden"
+                name="company_website"
+                ref={honeypotRef}
+                tabIndex={-1}
+                type="text"
+              />
               <div className="mb-4 last:mb-0">
                 {formFromProps &&
                   formFromProps.fields &&
