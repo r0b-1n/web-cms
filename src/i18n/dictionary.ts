@@ -38,6 +38,10 @@ export const dictionary: Record<
     sliderGoTo: string
     sliderNext: string
     sliderPrev: string
+    countdownDays: string
+    countdownHours: string
+    countdownMinutes: string
+    countdownSeconds: string
   }
 > = {
   de: {
@@ -78,6 +82,10 @@ export const dictionary: Record<
     sliderGoTo: 'Zu Folie wechseln',
     sliderNext: 'Nächste Folie',
     sliderPrev: 'Vorherige Folie',
+    countdownDays: 'Tage',
+    countdownHours: 'Stunden',
+    countdownMinutes: 'Minuten',
+    countdownSeconds: 'Sekunden',
   },
   en: {
     allPosts: 'All posts',
@@ -116,6 +124,10 @@ export const dictionary: Record<
     sliderGoTo: 'Go to slide',
     sliderNext: 'Next slide',
     sliderPrev: 'Previous slide',
+    countdownDays: 'Days',
+    countdownHours: 'Hours',
+    countdownMinutes: 'Minutes',
+    countdownSeconds: 'Seconds',
   },
   fr: {
     allPosts: 'Tous les articles',
@@ -155,5 +167,9 @@ export const dictionary: Record<
     sliderGoTo: 'Aller à la diapositive',
     sliderNext: 'Diapositive suivante',
     sliderPrev: 'Diapositive précédente',
+    countdownDays: 'Jours',
+    countdownHours: 'Heures',
+    countdownMinutes: 'Minutes',
+    countdownSeconds: 'Secondes',
   },
 }

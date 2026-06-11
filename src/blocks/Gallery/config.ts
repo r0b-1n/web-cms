@@ -40,6 +40,22 @@ export const Gallery: Block = {
         },
       ],
     },
+    {
+      name: 'layout',
+      type: 'select',
+      defaultValue: 'grid',
+      label: { de: 'Anordnung', en: 'Layout' },
+      options: [
+        { label: { de: 'Raster', en: 'Grid' }, value: 'grid' },
+        { label: { de: 'Masonry (versetzt)', en: 'Masonry' }, value: 'masonry' },
+      ],
+    },
+    {
+      name: 'lightbox',
+      type: 'checkbox',
+      defaultValue: false,
+      label: { de: 'Lightbox (Klick vergrößert)', en: 'Lightbox (click to enlarge)' },
+    },
     blockSettings,
   ],
   labels: {

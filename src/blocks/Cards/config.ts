@@ -3,6 +3,7 @@ import type { Block, Field } from 'payload'
 import { link } from '@/fields/link'
 import { blockSettings } from '@/fields/blockSettings'
 import { cardStyle } from '@/fields/cardStyle'
+import { iconField } from '@/fields/iconField'
 
 const cardFields: Field[] = [
   {
@@ -11,6 +12,11 @@ const cardFields: Field[] = [
     relationTo: 'media',
     label: { de: 'Bild (optional)', en: 'Image (optional)' },
   },
+  iconField({
+    overrides: {
+      label: { de: 'Icon (optional, statt Bild)', en: 'Icon (optional, instead of image)' },
+    },
+  }),
   {
     name: 'title',
     type: 'text',

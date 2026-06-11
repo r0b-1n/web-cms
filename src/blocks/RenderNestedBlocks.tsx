@@ -17,9 +17,11 @@ import { ContentBlock } from '@/blocks/Content/Component'
 import { DividerBlock } from '@/blocks/Divider/Component'
 import { EmbedBlock } from '@/blocks/Embed/Component'
 import { FormBlock } from '@/blocks/Form/Component'
+import { IconListBlock } from '@/blocks/IconList/Component'
 import { MediaBlock } from '@/blocks/MediaBlock/Component'
 import { NoticeBlock } from '@/blocks/Notice/Component'
 import { QuoteBlock } from '@/blocks/Quote/Component'
+import { StarRatingBlock } from '@/blocks/StarRating/Component'
 import { StatsBlock } from '@/blocks/Stats/Component'
 
 const nestedBlockComponents = {
@@ -29,9 +31,11 @@ const nestedBlockComponents = {
   divider: DividerBlock,
   embed: EmbedBlock,
   formBlock: FormBlock,
+  iconList: IconListBlock,
   mediaBlock: MediaBlock,
   notice: NoticeBlock,
   quote: QuoteBlock,
+  starRating: StarRatingBlock,
   stats: StatsBlock,
 }
 

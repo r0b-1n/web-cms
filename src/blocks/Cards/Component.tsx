@@ -2,6 +2,7 @@ import React from 'react'
 
 import type { Media as MediaType, Page, Post } from '@/payload-types'
 
+import { Icon } from '@/components/Icon'
 import { Media } from '@/components/Media'
 import { CMSLink } from '@/components/Link'
 import { cn } from '@/utilities/ui'
@@ -21,6 +22,7 @@ type LinkType = {
 
 type CardType = {
   image?: MediaType | number | null
+  icon?: string | null
   title: string
   text?: string | null
   enableLink?: boolean | null
@@ -48,7 +50,7 @@ export const CardsBlock: React.FC<Props> = (props) => {
   return (
     <div className={cn('grid gap-8 sm:grid-cols-2', columnClasses[columns || '3'])}>
       {(cards || []).map((card, index) => {
-        const { image, title, text, enableLink, link } = card
+        const { image, icon, title, text, enableLink, link } = card
 
         return (
           <div
@@ -57,6 +59,7 @@ export const CardsBlock: React.FC<Props> = (props) => {
           >
             {image && <Media imgClassName="w-full" resource={image} />}
             <div className="p-6 flex flex-col gap-3 grow">
+              {!image && icon && <Icon className="h-8 w-8 text-primary" name={icon} />}
               <h3 className="text-xl font-semibold">{title}</h3>
               {text && <p className="text-muted-foreground">{text}</p>}
               {enableLink && link && (

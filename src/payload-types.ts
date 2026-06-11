@@ -235,6 +235,12 @@ export interface Page {
     | PricingBlock
     | NoticeBlock
     | ShareBlock
+    | IconListBlock
+    | CountdownBlock
+    | ProgressBlock
+    | StarRatingBlock
+    | TableOfContentsBlock
+    | TestimonialCarouselBlock
     | CustomHtmlBlock
   )[];
   meta?: {
@@ -642,6 +648,52 @@ export interface CardsBlock {
   cards?:
     | {
         image?: (number | null) | Media;
+        icon?:
+          | (
+              | 'check'
+              | 'circle-check'
+              | 'star'
+              | 'heart'
+              | 'mail'
+              | 'phone'
+              | 'map-pin'
+              | 'shield'
+              | 'zap'
+              | 'users'
+              | 'user'
+              | 'clock'
+              | 'calendar'
+              | 'lightbulb'
+              | 'rocket'
+              | 'target'
+              | 'trending-up'
+              | 'chart-bar'
+              | 'settings'
+              | 'wrench'
+              | 'globe'
+              | 'house'
+              | 'building-2'
+              | 'briefcase'
+              | 'file-text'
+              | 'book-open'
+              | 'graduation-cap'
+              | 'award'
+              | 'thumbs-up'
+              | 'message-circle'
+              | 'info'
+              | 'circle-help'
+              | 'triangle-alert'
+              | 'lock'
+              | 'key'
+              | 'shopping-cart'
+              | 'gift'
+              | 'truck'
+              | 'recycle'
+              | 'leaf'
+              | 'sun'
+              | 'arrow-right'
+            )
+          | null;
         title: string;
         text?: string | null;
         enableLink?: boolean | null;
@@ -730,6 +782,8 @@ export interface GalleryBlock {
     media: number | Media;
     id?: string | null;
   }[];
+  layout?: ('grid' | 'masonry') | null;
+  lightbox?: boolean | null;
   settings?: {
     backgroundType?: ('color' | 'gradient' | 'image') | null;
     background?: ('default' | 'muted' | 'primary' | 'secondary' | 'dark') | null;
@@ -1256,6 +1310,8 @@ export interface ColumnsBlock {
         | FormBlock
         | StatsBlock
         | NoticeBlock
+        | IconListBlock
+        | StarRatingBlock
       )[]
     | null;
   columnTwo?:
@@ -1270,6 +1326,8 @@ export interface ColumnsBlock {
         | FormBlock
         | StatsBlock
         | NoticeBlock
+        | IconListBlock
+        | StarRatingBlock
       )[]
     | null;
   settings?: {
@@ -1420,6 +1478,115 @@ export interface NoticeBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'notice';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "IconListBlock".
+ */
+export interface IconListBlock {
+  items: {
+    icon?:
+      | (
+          | 'check'
+          | 'circle-check'
+          | 'star'
+          | 'heart'
+          | 'mail'
+          | 'phone'
+          | 'map-pin'
+          | 'shield'
+          | 'zap'
+          | 'users'
+          | 'user'
+          | 'clock'
+          | 'calendar'
+          | 'lightbulb'
+          | 'rocket'
+          | 'target'
+          | 'trending-up'
+          | 'chart-bar'
+          | 'settings'
+          | 'wrench'
+          | 'globe'
+          | 'house'
+          | 'building-2'
+          | 'briefcase'
+          | 'file-text'
+          | 'book-open'
+          | 'graduation-cap'
+          | 'award'
+          | 'thumbs-up'
+          | 'message-circle'
+          | 'info'
+          | 'circle-help'
+          | 'triangle-alert'
+          | 'lock'
+          | 'key'
+          | 'shopping-cart'
+          | 'gift'
+          | 'truck'
+          | 'recycle'
+          | 'leaf'
+          | 'sun'
+          | 'arrow-right'
+        )
+      | null;
+    text: string;
+    id?: string | null;
+  }[];
+  columns?: ('1' | '2') | null;
+  settings?: {
+    backgroundType?: ('color' | 'gradient' | 'image') | null;
+    background?: ('default' | 'muted' | 'primary' | 'secondary' | 'dark') | null;
+    gradient?: ('primary' | 'dark' | 'subtle') | null;
+    backgroundImage?: (number | null) | Media;
+    /**
+     * Darkens the image for better text readability
+     */
+    overlay?: ('light' | 'medium' | 'strong') | null;
+    spacingTop?: ('none' | 'compact' | 'normal' | 'large') | null;
+    spacingBottom?: ('none' | 'compact' | 'normal' | 'large') | null;
+    width?: ('narrow' | 'normal' | 'wide' | 'full') | null;
+    textAlign?: ('left' | 'center') | null;
+    animation?: ('none' | 'fade' | 'slideUp') | null;
+    /**
+     * Optional: anchor for in-page links (e.g. "contact")
+     */
+    anchorId?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'iconList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StarRatingBlock".
+ */
+export interface StarRatingBlock {
+  value: number;
+  label?: string | null;
+  settings?: {
+    backgroundType?: ('color' | 'gradient' | 'image') | null;
+    background?: ('default' | 'muted' | 'primary' | 'secondary' | 'dark') | null;
+    gradient?: ('primary' | 'dark' | 'subtle') | null;
+    backgroundImage?: (number | null) | Media;
+    /**
+     * Darkens the image for better text readability
+     */
+    overlay?: ('light' | 'medium' | 'strong') | null;
+    spacingTop?: ('none' | 'compact' | 'normal' | 'large') | null;
+    spacingBottom?: ('none' | 'compact' | 'normal' | 'large') | null;
+    width?: ('narrow' | 'normal' | 'wide' | 'full') | null;
+    textAlign?: ('left' | 'center') | null;
+    animation?: ('none' | 'fade' | 'slideUp') | null;
+    /**
+     * Optional: anchor for in-page links (e.g. "contact")
+     */
+    anchorId?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'starRating';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1731,6 +1898,137 @@ export interface ShareBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CountdownBlock".
+ */
+export interface CountdownBlock {
+  heading?: string | null;
+  targetDate: string;
+  expiredText?: string | null;
+  settings?: {
+    backgroundType?: ('color' | 'gradient' | 'image') | null;
+    background?: ('default' | 'muted' | 'primary' | 'secondary' | 'dark') | null;
+    gradient?: ('primary' | 'dark' | 'subtle') | null;
+    backgroundImage?: (number | null) | Media;
+    /**
+     * Darkens the image for better text readability
+     */
+    overlay?: ('light' | 'medium' | 'strong') | null;
+    spacingTop?: ('none' | 'compact' | 'normal' | 'large') | null;
+    spacingBottom?: ('none' | 'compact' | 'normal' | 'large') | null;
+    width?: ('narrow' | 'normal' | 'wide' | 'full') | null;
+    textAlign?: ('left' | 'center') | null;
+    animation?: ('none' | 'fade' | 'slideUp') | null;
+    /**
+     * Optional: anchor for in-page links (e.g. "contact")
+     */
+    anchorId?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'countdown';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProgressBlock".
+ */
+export interface ProgressBlock {
+  items: {
+    label: string;
+    percent: number;
+    id?: string | null;
+  }[];
+  settings?: {
+    backgroundType?: ('color' | 'gradient' | 'image') | null;
+    background?: ('default' | 'muted' | 'primary' | 'secondary' | 'dark') | null;
+    gradient?: ('primary' | 'dark' | 'subtle') | null;
+    backgroundImage?: (number | null) | Media;
+    /**
+     * Darkens the image for better text readability
+     */
+    overlay?: ('light' | 'medium' | 'strong') | null;
+    spacingTop?: ('none' | 'compact' | 'normal' | 'large') | null;
+    spacingBottom?: ('none' | 'compact' | 'normal' | 'large') | null;
+    width?: ('narrow' | 'normal' | 'wide' | 'full') | null;
+    textAlign?: ('left' | 'center') | null;
+    animation?: ('none' | 'fade' | 'slideUp') | null;
+    /**
+     * Optional: anchor for in-page links (e.g. "contact")
+     */
+    anchorId?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'progress';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TableOfContentsBlock".
+ */
+export interface TableOfContentsBlock {
+  /**
+   * The block automatically generates a list of headings (H2/H3) on this page.
+   */
+  heading?: string | null;
+  settings?: {
+    backgroundType?: ('color' | 'gradient' | 'image') | null;
+    background?: ('default' | 'muted' | 'primary' | 'secondary' | 'dark') | null;
+    gradient?: ('primary' | 'dark' | 'subtle') | null;
+    backgroundImage?: (number | null) | Media;
+    /**
+     * Darkens the image for better text readability
+     */
+    overlay?: ('light' | 'medium' | 'strong') | null;
+    spacingTop?: ('none' | 'compact' | 'normal' | 'large') | null;
+    spacingBottom?: ('none' | 'compact' | 'normal' | 'large') | null;
+    width?: ('narrow' | 'normal' | 'wide' | 'full') | null;
+    textAlign?: ('left' | 'center') | null;
+    animation?: ('none' | 'fade' | 'slideUp') | null;
+    /**
+     * Optional: anchor for in-page links (e.g. "contact")
+     */
+    anchorId?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'tableOfContents';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TestimonialCarouselBlock".
+ */
+export interface TestimonialCarouselBlock {
+  quotes: {
+    quote: string;
+    name: string;
+    position?: string | null;
+    photo?: (number | null) | Media;
+    id?: string | null;
+  }[];
+  settings?: {
+    backgroundType?: ('color' | 'gradient' | 'image') | null;
+    background?: ('default' | 'muted' | 'primary' | 'secondary' | 'dark') | null;
+    gradient?: ('primary' | 'dark' | 'subtle') | null;
+    backgroundImage?: (number | null) | Media;
+    /**
+     * Darkens the image for better text readability
+     */
+    overlay?: ('light' | 'medium' | 'strong') | null;
+    spacingTop?: ('none' | 'compact' | 'normal' | 'large') | null;
+    spacingBottom?: ('none' | 'compact' | 'normal' | 'large') | null;
+    width?: ('narrow' | 'normal' | 'wide' | 'full') | null;
+    textAlign?: ('left' | 'center') | null;
+    animation?: ('none' | 'fade' | 'slideUp') | null;
+    /**
+     * Optional: anchor for in-page links (e.g. "contact")
+     */
+    anchorId?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'testimonialCarousel';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "CustomHtmlBlock".
  */
 export interface CustomHtmlBlock {
@@ -1795,6 +2093,12 @@ export interface Template {
         | PricingBlock
         | NoticeBlock
         | ShareBlock
+        | IconListBlock
+        | CountdownBlock
+        | ProgressBlock
+        | StarRatingBlock
+        | TableOfContentsBlock
+        | TestimonialCarouselBlock
         | CustomHtmlBlock
       )[]
     | null;
@@ -2239,6 +2543,12 @@ export interface PagesSelect<T extends boolean = true> {
         pricing?: T | PricingBlockSelect<T>;
         notice?: T | NoticeBlockSelect<T>;
         share?: T | ShareBlockSelect<T>;
+        iconList?: T | IconListBlockSelect<T>;
+        countdown?: T | CountdownBlockSelect<T>;
+        progress?: T | ProgressBlockSelect<T>;
+        starRating?: T | StarRatingBlockSelect<T>;
+        tableOfContents?: T | TableOfContentsBlockSelect<T>;
+        testimonialCarousel?: T | TestimonialCarouselBlockSelect<T>;
         customHtml?: T | CustomHtmlBlockSelect<T>;
       };
   meta?:
@@ -2359,6 +2669,7 @@ export interface CardsBlockSelect<T extends boolean = true> {
     | T
     | {
         image?: T;
+        icon?: T;
         title?: T;
         text?: T;
         enableLink?: T;
@@ -2429,6 +2740,8 @@ export interface GalleryBlockSelect<T extends boolean = true> {
         media?: T;
         id?: T;
       };
+  layout?: T;
+  lightbox?: T;
   settings?:
     | T
     | {
@@ -2673,6 +2986,8 @@ export interface ColumnsBlockSelect<T extends boolean = true> {
         formBlock?: T | FormBlockSelect<T>;
         stats?: T | StatsBlockSelect<T>;
         notice?: T | NoticeBlockSelect<T>;
+        iconList?: T | IconListBlockSelect<T>;
+        starRating?: T | StarRatingBlockSelect<T>;
       };
   columnTwo?:
     | T
@@ -2687,6 +3002,8 @@ export interface ColumnsBlockSelect<T extends boolean = true> {
         formBlock?: T | FormBlockSelect<T>;
         stats?: T | StatsBlockSelect<T>;
         notice?: T | NoticeBlockSelect<T>;
+        iconList?: T | IconListBlockSelect<T>;
+        starRating?: T | StarRatingBlockSelect<T>;
       };
   settings?:
     | T
@@ -2783,6 +3100,62 @@ export interface NoticeBlockSelect<T extends boolean = true> {
         label?: T;
         appearance?: T;
       };
+  settings?:
+    | T
+    | {
+        backgroundType?: T;
+        background?: T;
+        gradient?: T;
+        backgroundImage?: T;
+        overlay?: T;
+        spacingTop?: T;
+        spacingBottom?: T;
+        width?: T;
+        textAlign?: T;
+        animation?: T;
+        anchorId?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "IconListBlock_select".
+ */
+export interface IconListBlockSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        icon?: T;
+        text?: T;
+        id?: T;
+      };
+  columns?: T;
+  settings?:
+    | T
+    | {
+        backgroundType?: T;
+        background?: T;
+        gradient?: T;
+        backgroundImage?: T;
+        overlay?: T;
+        spacingTop?: T;
+        spacingBottom?: T;
+        width?: T;
+        textAlign?: T;
+        animation?: T;
+        anchorId?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StarRatingBlock_select".
+ */
+export interface StarRatingBlockSelect<T extends boolean = true> {
+  value?: T;
+  label?: T;
   settings?:
     | T
     | {
@@ -3050,6 +3423,118 @@ export interface ShareBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CountdownBlock_select".
+ */
+export interface CountdownBlockSelect<T extends boolean = true> {
+  heading?: T;
+  targetDate?: T;
+  expiredText?: T;
+  settings?:
+    | T
+    | {
+        backgroundType?: T;
+        background?: T;
+        gradient?: T;
+        backgroundImage?: T;
+        overlay?: T;
+        spacingTop?: T;
+        spacingBottom?: T;
+        width?: T;
+        textAlign?: T;
+        animation?: T;
+        anchorId?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProgressBlock_select".
+ */
+export interface ProgressBlockSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        label?: T;
+        percent?: T;
+        id?: T;
+      };
+  settings?:
+    | T
+    | {
+        backgroundType?: T;
+        background?: T;
+        gradient?: T;
+        backgroundImage?: T;
+        overlay?: T;
+        spacingTop?: T;
+        spacingBottom?: T;
+        width?: T;
+        textAlign?: T;
+        animation?: T;
+        anchorId?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TableOfContentsBlock_select".
+ */
+export interface TableOfContentsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  settings?:
+    | T
+    | {
+        backgroundType?: T;
+        background?: T;
+        gradient?: T;
+        backgroundImage?: T;
+        overlay?: T;
+        spacingTop?: T;
+        spacingBottom?: T;
+        width?: T;
+        textAlign?: T;
+        animation?: T;
+        anchorId?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TestimonialCarouselBlock_select".
+ */
+export interface TestimonialCarouselBlockSelect<T extends boolean = true> {
+  quotes?:
+    | T
+    | {
+        quote?: T;
+        name?: T;
+        position?: T;
+        photo?: T;
+        id?: T;
+      };
+  settings?:
+    | T
+    | {
+        backgroundType?: T;
+        background?: T;
+        gradient?: T;
+        backgroundImage?: T;
+        overlay?: T;
+        spacingTop?: T;
+        spacingBottom?: T;
+        width?: T;
+        textAlign?: T;
+        animation?: T;
+        anchorId?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "CustomHtmlBlock_select".
  */
 export interface CustomHtmlBlockSelect<T extends boolean = true> {
@@ -3252,6 +3737,12 @@ export interface TemplatesSelect<T extends boolean = true> {
         pricing?: T | PricingBlockSelect<T>;
         notice?: T | NoticeBlockSelect<T>;
         share?: T | ShareBlockSelect<T>;
+        iconList?: T | IconListBlockSelect<T>;
+        countdown?: T | CountdownBlockSelect<T>;
+        progress?: T | ProgressBlockSelect<T>;
+        starRating?: T | StarRatingBlockSelect<T>;
+        tableOfContents?: T | TableOfContentsBlockSelect<T>;
+        testimonialCarousel?: T | TestimonialCarouselBlockSelect<T>;
         customHtml?: T | CustomHtmlBlockSelect<T>;
       };
   updatedAt?: T;
