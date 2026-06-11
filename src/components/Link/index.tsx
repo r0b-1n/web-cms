@@ -42,9 +42,11 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
 
   const rawHref =
     type === 'reference' && typeof reference?.value === 'object' && reference.value.slug
-      ? `${reference?.relationTo !== 'pages' ? `/${reference?.relationTo}` : ''}/${
-          reference.value.slug
-        }`
+      ? reference.relationTo === 'pages'
+        ? reference.value.slug === 'home'
+          ? '/'
+          : ((reference.value as Page).path ?? `/${reference.value.slug}`)
+        : `/${reference.relationTo}/${reference.value.slug}`
       : url
 
   // Internal links get the active locale prefix (`/about` → `/en/about`)

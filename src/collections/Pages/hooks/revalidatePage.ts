@@ -6,7 +6,7 @@ import type { Page } from '../../../payload-types'
 
 import { defaultLocale, locales } from '@/i18n/locales'
 
-// Resolves the page path for every locale (slugs are localized)
+// Resolves the page path for every locale (slugs and paths are localized)
 const pathsForAllLocales = async (payload: Payload, id: number | string): Promise<string[]> => {
   try {
     const doc = await payload.findByID({
@@ -16,14 +16,16 @@ const pathsForAllLocales = async (payload: Payload, id: number | string): Promis
       draft: false,
       locale: 'all',
       overrideAccess: true,
-      select: { slug: true },
+      select: { slug: true, path: true },
     })
 
     const slugByLocale = (doc?.slug ?? {}) as unknown as Record<string, string | undefined>
+    const pathByLocale = (doc?.path ?? {}) as unknown as Record<string, string | undefined>
 
     return locales.map((locale) => {
       const slug = slugByLocale[locale] ?? slugByLocale[defaultLocale]
-      return slug === 'home' ? `/${locale}` : `/${locale}/${slug}`
+      const path = pathByLocale[locale] ?? pathByLocale[defaultLocale] ?? `/${slug}`
+      return slug === 'home' ? `/${locale}` : `/${locale}${path}`
     })
   } catch {
     return []
@@ -50,8 +52,8 @@ export const revalidatePage: CollectionAfterChangeHook<Page> = async ({
     // If the page was previously published, we need to revalidate the old paths
     if (previousDoc?._status === 'published' && doc._status !== 'published') {
       for (const locale of locales) {
-        const oldPath =
-          previousDoc.slug === 'home' ? `/${locale}` : `/${locale}/${previousDoc.slug}`
+        const oldDocPath = previousDoc.path ?? `/${previousDoc.slug}`
+        const oldPath = previousDoc.slug === 'home' ? `/${locale}` : `/${locale}${oldDocPath}`
         payload.logger.info(`Revalidating old page at path: ${oldPath}`)
         revalidatePath(oldPath)
       }
@@ -64,8 +66,9 @@ export const revalidatePage: CollectionAfterChangeHook<Page> = async ({
 
 export const revalidateDelete: CollectionAfterDeleteHook<Page> = ({ doc, req: { context } }) => {
   if (!context.disableRevalidate) {
+    const docPath = doc?.path ?? `/${doc?.slug}`
     for (const locale of locales) {
-      const path = doc?.slug === 'home' ? `/${locale}` : `/${locale}/${doc?.slug}`
+      const path = doc?.slug === 'home' ? `/${locale}` : `/${locale}${docPath}`
       revalidatePath(path)
     }
     revalidateTag('pages-sitemap', 'max')

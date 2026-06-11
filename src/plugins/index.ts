@@ -25,7 +25,9 @@ const generateTitle: GenerateTitle<Post | Page> = async ({ doc, req }) => {
 const generateURL: GenerateURL<Post | Page> = ({ doc }) => {
   const url = getServerSideURL()
 
-  return doc?.slug ? `${url}/${doc.slug}` : url
+  if (!doc?.slug) return url
+  if ('path' in doc && doc.path) return `${url}${doc.path}`
+  return `${url}/${doc.slug}`
 }
 
 export const plugins: Plugin[] = [
@@ -52,7 +54,7 @@ export const plugins: Plugin[] = [
     },
   }),
   nestedDocsPlugin({
-    collections: ['categories'],
+    collections: ['categories', 'pages'],
     generateURL: (docs) => docs.reduce((url, doc) => `${url}/${doc.slug}`, ''),
   }),
   seoPlugin({

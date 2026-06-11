@@ -28,6 +28,7 @@ const getPagesSitemap = unstable_cache(
       },
       select: {
         slug: true,
+        path: true,
         updatedAt: true,
       },
     })
@@ -47,15 +48,17 @@ const getPagesSitemap = unstable_cache(
 
     const sitemap = results.docs
       ? results.docs.flatMap((page) => {
-          // With locale: 'all' the localized slug is keyed by locale
+          // With locale: 'all' the localized slug/path are keyed by locale
           const slugByLocale = (page?.slug ?? {}) as unknown as Record<string, string | undefined>
+          const pathByLocale = (page?.path ?? {}) as unknown as Record<string, string | undefined>
 
           return locales.flatMap((locale) => {
             const slug = slugByLocale[locale] ?? slugByLocale[defaultLocale]
             if (!slug) return []
+            const path = pathByLocale[locale] ?? pathByLocale[defaultLocale] ?? `/${slug}`
             return [
               {
-                loc: slug === 'home' ? `${SITE_URL}/${locale}` : `${SITE_URL}/${locale}/${slug}`,
+                loc: slug === 'home' ? `${SITE_URL}/${locale}` : `${SITE_URL}/${locale}${path}`,
                 lastmod: page.updatedAt || dateFallback,
               },
             ]

@@ -31,20 +31,33 @@ export const PayloadRedirects: React.FC<Props> = async ({ disableNotFound, url }
 
     let redirectUrl: string
 
-    if (typeof redirectItem.to?.reference?.value === 'string') {
-      const collection = redirectItem.to?.reference?.relationTo
-      const id = redirectItem.to?.reference?.value
+    const buildTarget = (doc: Page | Post | null | undefined, relationTo: string): string => {
+      if (!doc) return ''
+      if (relationTo === 'pages') {
+        const page = doc as Page
+        return page.slug === 'home' ? '/' : (page.path ?? `/${page.slug}`)
+      }
+      return `/${relationTo}/${doc.slug}`
+    }
 
-      const document = (await getCachedDocument(collection, id)()) as Page | Post
-      redirectUrl = `${redirectItem.to?.reference?.relationTo !== 'pages' ? `/${redirectItem.to?.reference?.relationTo}` : ''}/${
-        document?.slug
-      }`
+    const relationTo = redirectItem.to?.reference?.relationTo ?? 'pages'
+
+    if (
+      typeof redirectItem.to?.reference?.value === 'string' ||
+      typeof redirectItem.to?.reference?.value === 'number'
+    ) {
+      const document = (await getCachedDocument(
+        relationTo,
+        redirectItem.to.reference.value,
+      )()) as Page | Post | null
+      redirectUrl = buildTarget(document, relationTo)
     } else {
-      redirectUrl = `${redirectItem.to?.reference?.relationTo !== 'pages' ? `/${redirectItem.to?.reference?.relationTo}` : ''}/${
+      redirectUrl = buildTarget(
         typeof redirectItem.to?.reference?.value === 'object'
-          ? redirectItem.to?.reference?.value?.slug
-          : ''
-      }`
+          ? (redirectItem.to?.reference?.value as Page | Post)
+          : null,
+        relationTo,
+      )
     }
 
     if (redirectUrl) redirect(localizeHref(redirectUrl, locale))

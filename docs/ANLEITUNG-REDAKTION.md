@@ -17,6 +17,12 @@ Diese Anleitung erklärt, wie Sie die Website pflegen. Sie brauchen dafür keine
    - Blöcke lassen sich per **Ziehen** umsortieren und über das Drei-Punkte-Menü duplizieren oder löschen.
 5. Jeder Block hat unten eine **Design**-Gruppe: Hintergrundfarbe (aus der Firmen-Farbpalette), Abstand, Inhaltsbreite und optional eine Anker-ID für Sprungmarken. Die Voreinstellungen passen meistens — Sie müssen hier nichts ändern.
 
+## Unterseiten (Seitenbaum)
+
+Seiten können verschachtelt werden: Wählen Sie in der Seitenleiste eine **Übergeordnete Seite** — die URL wird automatisch z.B. `/unternehmen/team`, und Besucher sehen eine Brotkrumen-Navigation. Maximal 3 Ebenen.
+
+**Wichtig:** Wenn Sie den Slug einer übergeordneten Seite ändern, ändern sich die URLs aller Unterseiten mit. Legen Sie dann unter **Redirects** Weiterleitungen von den alten Adressen an. Veröffentlichen Sie übergeordnete Seiten immer zuerst.
+
 ## Live-Vorschau
 
 Klicken Sie oben auf das **Vorschau-Symbol**: Sie sehen die Seite live, während Sie tippen — auch in Handy- und Tablet-Ansicht. Nichts davon ist öffentlich, bis Sie veröffentlichen.

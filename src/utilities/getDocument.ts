@@ -6,26 +6,27 @@ import { unstable_cache } from 'next/cache'
 
 type Collection = keyof Config['collections']
 
-async function getDocument(collection: Collection, slug: string, depth = 0) {
+// Used by PayloadRedirects when the redirect target reference arrives as an
+// id (string/number) instead of a populated doc.
+async function getDocument(collection: Collection, id: number | string, depth = 0) {
   const payload = await getPayload({ config: configPromise })
 
-  const page = await payload.find({
-    collection,
-    depth,
-    where: {
-      slug: {
-        equals: slug,
-      },
-    },
-  })
-
-  return page.docs[0]
+  try {
+    return await payload.findByID({
+      collection,
+      id,
+      depth,
+      disableErrors: true,
+    })
+  } catch {
+    return null
+  }
 }
 
 /**
- * Returns a unstable_cache function mapped with the cache tag for the slug
+ * Returns a unstable_cache function mapped with the cache tag for the doc id
  */
-export const getCachedDocument = (collection: Collection, slug: string) =>
-  unstable_cache(async () => getDocument(collection, slug), [collection, slug], {
-    tags: [`${collection}_${slug}`],
+export const getCachedDocument = (collection: Collection, id: number | string) =>
+  unstable_cache(async () => getDocument(collection, id), [collection, String(id)], {
+    tags: [`${collection}_${id}`],
   })

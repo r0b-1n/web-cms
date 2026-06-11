@@ -7,5 +7,5 @@ export function pageHref(
   locale: Locale,
 ): string | null {
   if (!page || typeof page !== 'object' || !page.slug) return null
-  return page.slug === 'home' ? `/${locale}` : `/${locale}/${page.slug}`
+  return page.slug === 'home' ? `/${locale}` : `/${locale}${page.path ?? `/${page.slug}`}`
 }

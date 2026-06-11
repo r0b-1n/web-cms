@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
+import { createBreadcrumbsField, createParentField } from '@payloadcms/plugin-nested-docs'
+
 import { authenticated } from '../../access/authenticated'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
 import { Accordion } from '../../blocks/Accordion/config'
@@ -29,6 +31,8 @@ import { hero } from '@/heros/config'
 import { slugField } from 'payload'
 import { populatePublishedAt } from '../../hooks/populatePublishedAt'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
+import { computePagePath } from './hooks/computePagePath'
+import { resavePathsAcrossLocales } from './hooks/resavePathsAcrossLocales'
 import { revalidateDelete, revalidatePage } from './hooks/revalidatePage'
 
 import {
@@ -57,13 +61,15 @@ export const Pages: CollectionConfig<'pages'> = {
   defaultPopulate: {
     title: true,
     slug: true,
+    path: true,
   },
   admin: {
-    defaultColumns: ['title', 'slug', 'updatedAt'],
+    defaultColumns: ['title', 'path', 'updatedAt'],
     livePreview: {
       url: ({ data, locale, req }) =>
         generatePreviewPath({
           slug: data?.slug,
+          path: data?.path,
           collection: 'pages',
           locale: locale?.code,
           req,
@@ -72,6 +78,7 @@ export const Pages: CollectionConfig<'pages'> = {
     preview: (data, { locale, req }) =>
       generatePreviewPath({
         slug: data?.slug as string,
+        path: data?.path as string,
         collection: 'pages',
         locale,
         req,
@@ -177,10 +184,33 @@ export const Pages: CollectionConfig<'pages'> = {
       },
     },
     slugField({ localized: true }),
+    createParentField('pages', {
+      admin: {
+        position: 'sidebar',
+      },
+      label: { de: 'Übergeordnete Seite', en: 'Parent page' },
+    }),
+    createBreadcrumbsField('pages', {
+      label: { de: 'Brotkrumen', en: 'Breadcrumbs' },
+      admin: {
+        readOnly: true,
+      },
+    }),
+    {
+      name: 'path',
+      type: 'text',
+      index: true,
+      localized: true,
+      label: { de: 'Pfad', en: 'Path' },
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+      },
+    },
   ],
   hooks: {
-    afterChange: [revalidatePage],
-    beforeChange: [populatePublishedAt],
+    afterChange: [resavePathsAcrossLocales, revalidatePage],
+    beforeChange: [populatePublishedAt, computePagePath],
     afterDelete: [revalidateDelete],
   },
   versions: {

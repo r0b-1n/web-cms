@@ -11,27 +11,39 @@ const collectionPrefixMap: Partial<Record<CollectionSlug, string>> = {
 type Props = {
   collection: keyof typeof collectionPrefixMap
   locale?: string
+  /** Full nested path for pages (e.g. /unternehmen/team); falls back to slug */
+  path?: string | null
   slug: string
   req: PayloadRequest
 }
 
-export const generatePreviewPath = ({ collection, locale, slug }: Props) => {
+export const generatePreviewPath = ({ collection, locale, path, slug }: Props) => {
   if (slug === undefined || slug === null) {
     return null
   }
 
   const previewLocale = isLocale(locale) ? locale : defaultLocale
 
-  // Encode to support slugs with special characters
-  const encodedSlug = encodeURIComponent(slug)
+  let previewPath: string
 
-  const path =
-    collection === 'pages' && slug === 'home'
-      ? `/${previewLocale}`
-      : `/${previewLocale}${collectionPrefixMap[collection]}/${encodedSlug}`
+  if (collection === 'pages') {
+    if (slug === 'home') {
+      previewPath = `/${previewLocale}`
+    } else {
+      const docPath = path ?? `/${slug}`
+      // Encode each segment, keep the slashes
+      const encoded = docPath
+        .split('/')
+        .map((segment) => encodeURIComponent(segment))
+        .join('/')
+      previewPath = `/${previewLocale}${encoded}`
+    }
+  } else {
+    previewPath = `/${previewLocale}${collectionPrefixMap[collection]}/${encodeURIComponent(slug)}`
+  }
 
   const encodedParams = new URLSearchParams({
-    path,
+    path: previewPath,
     previewSecret: process.env.PREVIEW_SECRET || '',
   } satisfies PreviewSearchParams)
 
