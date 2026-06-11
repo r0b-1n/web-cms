@@ -8,10 +8,13 @@ import React from 'react'
 import { AdminBar } from '@/components/AdminBar'
 import { Footer } from '@/Footer/Component'
 import { Header } from '@/Header/Component'
+import { Logo } from '@/components/Logo/Logo'
 import { Providers } from '@/providers'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
-import { draftMode } from 'next/headers'
+import { draftMode, headers as nextHeaders } from 'next/headers'
 import { notFound } from 'next/navigation'
+import configPromise from '@payload-config'
+import { getPayload } from 'payload'
 
 import '../globals.css'
 import { getServerSideURL } from '@/utilities/getURL'
@@ -43,6 +46,54 @@ export default async function RootLayout({ children, params }: Args) {
   const privacyHref = pageHref(siteSettings?.legal?.privacyPage, locale)
   const gaMeasurementId = siteSettings?.tracking?.gaMeasurementId
 
+  // Maintenance mode: anonymous visitors get a splash; logged-in users and
+  // draft previews keep seeing the site. Auth is only checked when enabled.
+  let maintenanceActive = false
+  let maintenanceForVisitor = false
+  if (siteSettings?.maintenance?.enabled) {
+    maintenanceActive = true
+    if (!isEnabled) {
+      try {
+        const payload = await getPayload({ config: configPromise })
+        const { user } = await payload.auth({ headers: await nextHeaders() })
+        maintenanceForVisitor = !user
+      } catch {
+        maintenanceForVisitor = true
+      }
+    }
+  }
+
+  const organizationJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: siteSettings?.siteName || 'Website',
+    url: `${getServerSideURL()}/${locale}`,
+    logo: `${getServerSideURL()}/logo.svg`,
+    ...(siteSettings?.socialLinks?.length
+      ? { sameAs: siteSettings.socialLinks.map((s) => s.url) }
+      : {}),
+  }
+
+  if (maintenanceForVisitor) {
+    return (
+      <html
+        className={cn(GeistSans.variable, GeistMono.variable)}
+        data-theme="light"
+        lang={locale}
+      >
+        <body>
+          <main className="flex min-h-screen flex-col items-center justify-center gap-6 p-8 text-center">
+            <Logo />
+            <h1 className="text-2xl font-semibold">{siteSettings?.siteName || 'Website'}</h1>
+            <p className="max-w-md text-muted-foreground">
+              {siteSettings?.maintenance?.message || 'Wir sind bald wieder für Sie da.'}
+            </p>
+          </main>
+        </body>
+      </html>
+    )
+  }
+
   return (
     <html
       className={cn(GeistSans.variable, GeistMono.variable)}
@@ -53,18 +104,34 @@ export default async function RootLayout({ children, params }: Args) {
       <head>
         <link href="/favicon.ico" rel="icon" sizes="32x32" />
         <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+        <link
+          href={`/${locale}/rss.xml`}
+          rel="alternate"
+          title="RSS"
+          type="application/rss+xml"
+        />
         {/* Without JS the scroll-reveal classes must never hide content */}
         <noscript>
           <style>{`.reveal-fade,.reveal-slide-up{opacity:1!important;transform:none!important}`}</style>
         </noscript>
       </head>
       <body>
+        <script
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          type="application/ld+json"
+        />
         <Providers>
           <AdminBar
             adminBarProps={{
               preview: isEnabled,
             }}
           />
+
+          {maintenanceActive && (
+            <div className="bg-warning px-4 py-2 text-center text-sm">
+              Wartungsmodus aktiv — Besucher sehen nur die Hinweisseite.
+            </div>
+          )}
 
           <Header locale={locale} />
           {children}

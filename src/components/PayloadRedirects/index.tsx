@@ -65,5 +65,44 @@ export const PayloadRedirects: React.FC<Props> = async ({ disableNotFound, url }
 
   if (disableNotFound) return null
 
+  await log404(url)
+
   notFound()
+}
+
+// Fire-and-forget 404 logging (no IPs/user agents — GDPR). Never blocks
+// or breaks the render.
+async function log404(path: string): Promise<void> {
+  try {
+    const { getPayload } = await import('payload')
+    const { default: configPromise } = await import('@payload-config')
+    const payload = await getPayload({ config: configPromise })
+
+    const existing = await payload.find({
+      collection: 'not-found-log',
+      limit: 1,
+      overrideAccess: true,
+      pagination: false,
+      where: { path: { equals: path } },
+    })
+
+    const now = new Date().toISOString()
+
+    if (existing.docs?.[0]) {
+      await payload.update({
+        collection: 'not-found-log',
+        id: existing.docs[0].id,
+        data: { count: (existing.docs[0].count ?? 0) + 1, lastSeenAt: now },
+        overrideAccess: true,
+      })
+    } else {
+      await payload.create({
+        collection: 'not-found-log',
+        data: { path, count: 1, lastSeenAt: now },
+        overrideAccess: true,
+      })
+    }
+  } catch {
+    // logging must never break the 404 page
+  }
 }

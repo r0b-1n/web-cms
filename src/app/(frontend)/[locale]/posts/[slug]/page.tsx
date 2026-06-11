@@ -60,8 +60,29 @@ export default async function Post({ params: paramsPromise }: Args) {
 
   if (!post) return <PayloadRedirects url={url} />
 
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title,
+    ...(post.publishedAt ? { datePublished: post.publishedAt } : {}),
+    ...(post.populatedAuthors?.length
+      ? {
+          author: post.populatedAuthors
+            .filter((a) => a?.name)
+            .map((a) => ({ '@type': 'Person', name: a.name })),
+        }
+      : {}),
+    ...(typeof post.meta?.image === 'object' && post.meta?.image?.url
+      ? { image: post.meta.image.url }
+      : {}),
+  }
+
   return (
     <article className="pt-16 pb-16">
+      <script
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        type="application/ld+json"
+      />
       <PageClient />
 
       {/* Allows redirects for valid pages too */}

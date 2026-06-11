@@ -21,6 +21,7 @@ import { MediaBlock } from '@/blocks/MediaBlock/Component'
 import { NoticeBlock } from '@/blocks/Notice/Component'
 import { PricingBlock } from '@/blocks/Pricing/Component'
 import { QuoteBlock } from '@/blocks/Quote/Component'
+import { ShareBlock } from '@/blocks/Share/Component'
 import { SliderBlock } from '@/blocks/Slider/Component'
 import { StatsBlock } from '@/blocks/Stats/Component'
 import { TabsBlock } from '@/blocks/Tabs/Component'
@@ -47,6 +48,7 @@ const blockComponents = {
   notice: NoticeBlock,
   pricing: PricingBlock,
   quote: QuoteBlock,
+  share: ShareBlock,
   slider: SliderBlock,
   stats: StatsBlock,
   tabs: TabsBlock,

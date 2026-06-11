@@ -83,6 +83,32 @@ export const SiteSettings: GlobalConfig = {
       ],
     },
     {
+      name: 'maintenance',
+      type: 'group',
+      label: { de: 'Wartungsmodus', en: 'Maintenance mode' },
+      fields: [
+        {
+          name: 'enabled',
+          type: 'checkbox',
+          defaultValue: false,
+          label: { de: 'Wartungsmodus aktivieren', en: 'Enable maintenance mode' },
+          admin: {
+            description: {
+              de: 'Besucher sehen nur eine Hinweisseite. Angemeldete Benutzer sehen die Website weiterhin.',
+              en: 'Visitors see a notice page. Logged-in users keep seeing the site.',
+            },
+          },
+        },
+        {
+          name: 'message',
+          type: 'textarea',
+          localized: true,
+          label: { de: 'Hinweistext', en: 'Message' },
+          defaultValue: 'Wir sind bald wieder für Sie da.',
+        },
+      ],
+    },
+    {
       name: 'tracking',
       type: 'group',
       label: { de: 'Statistik / Tracking', en: 'Tracking' },

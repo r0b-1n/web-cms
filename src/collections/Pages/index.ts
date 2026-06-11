@@ -4,29 +4,7 @@ import { createBreadcrumbsField, createParentField } from '@payloadcms/plugin-ne
 
 import { authenticated } from '../../access/authenticated'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
-import { Accordion } from '../../blocks/Accordion/config'
-import { Archive } from '../../blocks/ArchiveBlock/config'
-import { CallToAction } from '../../blocks/CallToAction/config'
-import { Cards } from '../../blocks/Cards/config'
-import { Columns } from '../../blocks/Columns/config'
-import { Content } from '../../blocks/Content/config'
-import { CustomHtml } from '../../blocks/CustomHtml/config'
-import { Divider } from '../../blocks/Divider/config'
-import { Embed } from '../../blocks/Embed/config'
-import { FormBlock } from '../../blocks/Form/config'
-import { Gallery } from '../../blocks/Gallery/config'
-import { ImageText } from '../../blocks/ImageText/config'
-import { LogoMarquee } from '../../blocks/LogoMarquee/config'
-import { Logos } from '../../blocks/Logos/config'
-import { MediaBlock } from '../../blocks/MediaBlock/config'
-import { Notice } from '../../blocks/Notice/config'
-import { Pricing } from '../../blocks/Pricing/config'
-import { Quote } from '../../blocks/Quote/config'
-import { Slider } from '../../blocks/Slider/config'
-import { Stats } from '../../blocks/Stats/config'
-import { Tabs } from '../../blocks/Tabs/config'
-import { Team } from '../../blocks/Team/config'
-import { Timeline } from '../../blocks/Timeline/config'
+import { pageBlocks } from '../../blocks/pageBlocks'
 import { hero } from '@/heros/config'
 import { slugField } from 'payload'
 import { populatePublishedAt } from '../../hooks/populatePublishedAt'
@@ -107,31 +85,7 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [
-                Content,
-                ImageText,
-                Cards,
-                MediaBlock,
-                Gallery,
-                Accordion,
-                Quote,
-                Logos,
-                CallToAction,
-                Archive,
-                FormBlock,
-                Divider,
-                Columns,
-                Slider,
-                LogoMarquee,
-                Embed,
-                Tabs,
-                Timeline,
-                Stats,
-                Team,
-                Pricing,
-                Notice,
-                CustomHtml,
-              ],
+              blocks: pageBlocks,
               required: true,
               localized: true,
               label: { de: 'Seitenaufbau', en: 'Layout' },

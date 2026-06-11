@@ -73,6 +73,7 @@ export interface Config {
     categories: Category;
     users: User;
     'activity-log': ActivityLog;
+    'not-found-log': NotFoundLog;
     redirects: Redirect;
     forms: Form;
     'form-submissions': FormSubmission;
@@ -96,6 +97,7 @@ export interface Config {
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'activity-log': ActivityLogSelect<false> | ActivityLogSelect<true>;
+    'not-found-log': NotFoundLogSelect<false> | NotFoundLogSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
@@ -228,6 +230,7 @@ export interface Page {
     | TeamBlock
     | PricingBlock
     | NoticeBlock
+    | ShareBlock
     | CustomHtmlBlock
   )[];
   meta?: {
@@ -1687,6 +1690,39 @@ export interface PricingBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ShareBlock".
+ */
+export interface ShareBlock {
+  /**
+   * e.g. "Share this post"
+   */
+  heading?: string | null;
+  platforms?: ('linkedin' | 'x' | 'facebook' | 'whatsapp' | 'email')[] | null;
+  settings?: {
+    backgroundType?: ('color' | 'gradient' | 'image') | null;
+    background?: ('default' | 'muted' | 'primary' | 'secondary' | 'dark') | null;
+    gradient?: ('primary' | 'dark' | 'subtle') | null;
+    backgroundImage?: (number | null) | Media;
+    /**
+     * Darkens the image for better text readability
+     */
+    overlay?: ('light' | 'medium' | 'strong') | null;
+    spacingTop?: ('none' | 'compact' | 'normal' | 'large') | null;
+    spacingBottom?: ('none' | 'compact' | 'normal' | 'large') | null;
+    width?: ('narrow' | 'normal' | 'wide' | 'full') | null;
+    textAlign?: ('left' | 'center') | null;
+    animation?: ('none' | 'fade' | 'slideUp') | null;
+    /**
+     * Optional: anchor for in-page links (e.g. "contact")
+     */
+    anchorId?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'share';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "CustomHtmlBlock".
  */
 export interface CustomHtmlBlock {
@@ -1730,6 +1766,20 @@ export interface ActivityLog {
   collectionSlug?: string | null;
   docId?: string | null;
   docTitle?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Requested URLs without a page. Create a redirect for frequent hits.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "not-found-log".
+ */
+export interface NotFoundLog {
+  id: number;
+  path: string;
+  count?: number | null;
+  lastSeenAt?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1955,6 +2005,10 @@ export interface PayloadLockedDocument {
         value: number | ActivityLog;
       } | null)
     | ({
+        relationTo: 'not-found-log';
+        value: number | NotFoundLog;
+      } | null)
+    | ({
         relationTo: 'redirects';
         value: number | Redirect;
       } | null)
@@ -2069,6 +2123,7 @@ export interface PagesSelect<T extends boolean = true> {
         team?: T | TeamBlockSelect<T>;
         pricing?: T | PricingBlockSelect<T>;
         notice?: T | NoticeBlockSelect<T>;
+        share?: T | ShareBlockSelect<T>;
         customHtml?: T | CustomHtmlBlockSelect<T>;
       };
   meta?:
@@ -2854,6 +2909,31 @@ export interface PricingBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ShareBlock_select".
+ */
+export interface ShareBlockSelect<T extends boolean = true> {
+  heading?: T;
+  platforms?: T;
+  settings?:
+    | T
+    | {
+        backgroundType?: T;
+        background?: T;
+        gradient?: T;
+        backgroundImage?: T;
+        overlay?: T;
+        spacingTop?: T;
+        spacingBottom?: T;
+        width?: T;
+        textAlign?: T;
+        animation?: T;
+        anchorId?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "CustomHtmlBlock_select".
  */
 export interface CustomHtmlBlockSelect<T extends boolean = true> {
@@ -3060,6 +3140,17 @@ export interface ActivityLogSelect<T extends boolean = true> {
   collectionSlug?: T;
   docId?: T;
   docTitle?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "not-found-log_select".
+ */
+export interface NotFoundLogSelect<T extends boolean = true> {
+  path?: T;
+  count?: T;
+  lastSeenAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -3425,6 +3516,13 @@ export interface SiteSetting {
      */
     privacyPage?: (number | null) | Page;
   };
+  maintenance?: {
+    /**
+     * Visitors see a notice page. Logged-in users keep seeing the site.
+     */
+    enabled?: boolean | null;
+    message?: string | null;
+  };
   tracking?: {
     /**
      * Format "G-XXXXXXXXXX". Empty = no analytics. Loads only after consent.
@@ -3506,6 +3604,12 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | {
         imprintPage?: T;
         privacyPage?: T;
+      };
+  maintenance?:
+    | T
+    | {
+        enabled?: T;
+        message?: T;
       };
   tracking?:
     | T

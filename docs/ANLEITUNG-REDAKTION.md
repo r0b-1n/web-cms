@@ -82,6 +82,18 @@ Wenn sich eine URL ändert, legen Sie unter **Redirects** eine Weiterleitung von
 
 **Formular-Einsendungen regelmäßig löschen:** Einsendungen enthalten personenbezogene Daten. Erledigte Anfragen unter **Formular-Einsendungen** löschen (mehrere auswählen → Löschen). Die Frist, die in der Datenschutzerklärung steht, muss eingehalten werden — am besten als monatliche Routine.
 
+## Papierkorb
+
+Gelöschte Seiten, News und Medien landen im **Papierkorb** (oben in der jeweiligen Liste) und können von dort wiederhergestellt oder endgültig gelöscht werden.
+
+## Wartungsmodus
+
+Unter **Website-Einstellungen → Wartungsmodus** schalten Sie die Website für Besucher auf eine Hinweisseite. Sie selbst sehen die Website weiterhin (gelber Hinweisbalken oben).
+
+## Kaputte Links finden (404-Protokoll)
+
+Unter **404-Protokoll** sehen Sie, welche nicht existierenden Adressen Besucher aufrufen. Bei häufigen Treffern: unter **Redirects** eine Weiterleitung zur richtigen Seite anlegen.
+
 ## Häufige Fragen
 
 **Etwas ist kaputt / sieht falsch aus?** Über „Versionen" den letzten funktionierenden Stand wiederherstellen.

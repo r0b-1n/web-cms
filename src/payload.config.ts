@@ -9,6 +9,7 @@ import { fileURLToPath } from 'url'
 
 import { ActivityLog } from './collections/ActivityLog'
 import { Categories } from './collections/Categories'
+import { NotFoundLog } from './collections/NotFoundLog'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
@@ -88,7 +89,7 @@ export default buildConfig({
         }),
       }
     : {}),
-  collections: [Pages, Posts, Media, Categories, Users, ActivityLog],
+  collections: [Pages, Posts, Media, Categories, Users, ActivityLog, NotFoundLog],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer, SiteSettings],
   plugins,
