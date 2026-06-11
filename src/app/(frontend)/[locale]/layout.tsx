@@ -23,6 +23,8 @@ import { getCachedGlobal } from '@/utilities/getGlobals'
 import { pageHref } from '@/utilities/pageHref'
 import { ConsentBanner } from '@/consent/ConsentBanner'
 import { GoogleAnalytics } from '@/consent/GoogleAnalytics'
+import { PopupRenderer } from '@/components/PopupRenderer'
+import { getCachedPopups } from '@/utilities/getPopups'
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }))
@@ -43,6 +45,7 @@ export default async function RootLayout({ children, params }: Args) {
   const { isEnabled } = await draftMode()
 
   const siteSettings = await getCachedGlobal('site-settings', 1, locale)().catch(() => null)
+  const popups = await getCachedPopups(locale)().catch(() => [])
   const privacyHref = pageHref(siteSettings?.legal?.privacyPage, locale)
   const gaMeasurementId = siteSettings?.tracking?.gaMeasurementId
 
@@ -138,6 +141,7 @@ export default async function RootLayout({ children, params }: Args) {
           <Footer locale={locale} />
           <ConsentBanner privacyHref={privacyHref} />
           {gaMeasurementId && <GoogleAnalytics measurementId={gaMeasurementId} />}
+          {popups.length > 0 && <PopupRenderer locale={locale} popups={popups} />}
         </Providers>
       </body>
     </html>

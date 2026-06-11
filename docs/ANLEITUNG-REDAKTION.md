@@ -90,6 +90,20 @@ Gelöschte Seiten, News und Medien landen im **Papierkorb** (oben in der jeweili
 
 Unter **Website-Einstellungen → Wartungsmodus** schalten Sie die Website für Besucher auf eine Hinweisseite. Sie selbst sehen die Website weiterhin (gelber Hinweisbalken oben).
 
+## Vorlagen
+
+Unter **Vorlagen** bauen Sie wiederverwendbare Seitenaufbauten im gleichen Block-Editor wie bei Seiten. Beim Anlegen einer **neuen** Seite wählen Sie rechts unter „Vorlage" eine aus — der Seitenaufbau wird als Startpunkt kopiert und kann danach frei verändert werden. Wichtig: Die Vorlage wird nur in der Sprache kopiert, in der Sie die Seite anlegen; für weitere Sprachen wechseln Sie die Sprache und füllen den Inhalt dort.
+
+## Popups
+
+Unter **Popups** legen Sie Hinweis-Fenster für Besucher an (z.B. Aktionen, Ankündigungen):
+
+- **Auslöser:** nach X Sekunden, ab einer Scroll-Tiefe oder wenn die Maus die Seite verlässt (Exit).
+- **Häufigkeit:** einmal pro Sitzung (empfohlen), einmal pro Tag oder bei jedem Seitenaufruf.
+- **Anzeigen auf:** allen Seiten oder nur ausgewählten Seiten.
+
+Ein Popup erscheint erst, wenn der Haken **Aktiv** gesetzt ist. Es wird höchstens ein Popup pro Seitenaufruf gezeigt.
+
 ## Kaputte Links finden (404-Protokoll)
 
 Unter **404-Protokoll** sehen Sie, welche nicht existierenden Adressen Besucher aufrufen. Bei häufigen Treffern: unter **Redirects** eine Weiterleitung zur richtigen Seite anlegen.

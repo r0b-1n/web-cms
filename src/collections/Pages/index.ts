@@ -9,6 +9,7 @@ import { hero } from '@/heros/config'
 import { slugField } from 'payload'
 import { populatePublishedAt } from '../../hooks/populatePublishedAt'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
+import { applyTemplate } from './hooks/applyTemplate'
 import { computePagePath } from './hooks/computePagePath'
 import { logChange, logDelete } from '../../utilities/logActivity'
 import { resavePathsAcrossLocales } from './hooks/resavePathsAcrossLocales'
@@ -153,6 +154,19 @@ export const Pages: CollectionConfig<'pages'> = {
       },
     }),
     {
+      name: 'template',
+      type: 'relationship',
+      relationTo: 'templates',
+      label: { de: 'Vorlage', en: 'Template' },
+      admin: {
+        position: 'sidebar',
+        description: {
+          de: 'Nur bei neuen Seiten: kopiert den Seitenaufbau der Vorlage als Startpunkt.',
+          en: 'New pages only: copies the template layout as a starting point.',
+        },
+      },
+    },
+    {
       name: 'path',
       type: 'text',
       index: true,
@@ -166,7 +180,7 @@ export const Pages: CollectionConfig<'pages'> = {
   ],
   hooks: {
     afterChange: [resavePathsAcrossLocales, revalidatePage, logChange('pages')],
-    beforeChange: [populatePublishedAt, computePagePath],
+    beforeChange: [applyTemplate, populatePublishedAt, computePagePath],
     afterDelete: [revalidateDelete, logDelete('pages')],
   },
   versions: {

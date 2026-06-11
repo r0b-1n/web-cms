@@ -71,6 +71,8 @@ export interface Config {
     posts: Post;
     media: Media;
     categories: Category;
+    templates: Template;
+    popups: Popup;
     users: User;
     'activity-log': ActivityLog;
     'not-found-log': NotFoundLog;
@@ -95,6 +97,8 @@ export interface Config {
     posts: PostsSelect<false> | PostsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
+    templates: TemplatesSelect<false> | TemplatesSelect<true>;
+    popups: PopupsSelect<false> | PopupsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'activity-log': ActivityLogSelect<false> | ActivityLogSelect<true>;
     'not-found-log': NotFoundLogSelect<false> | NotFoundLogSelect<true>;
@@ -256,6 +260,10 @@ export interface Page {
         id?: string | null;
       }[]
     | null;
+  /**
+   * New pages only: copies the template layout as a starting point.
+   */
+  template?: (number | null) | Template;
   path?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -1754,6 +1762,105 @@ export interface CustomHtmlBlock {
   blockType: 'customHtml';
 }
 /**
+ * Reusable page layouts, selectable when creating a new page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "templates".
+ */
+export interface Template {
+  id: number;
+  title: string;
+  layout?:
+    | (
+        | ContentBlock
+        | ImageTextBlock
+        | CardsBlock
+        | MediaBlock
+        | GalleryBlock
+        | AccordionBlock
+        | QuoteBlock
+        | LogosBlock
+        | CallToActionBlock
+        | ArchiveBlock
+        | FormBlock
+        | DividerBlock
+        | ColumnsBlock
+        | SliderBlock
+        | LogoMarqueeBlock
+        | EmbedBlock
+        | TabsBlock
+        | TimelineBlock
+        | StatsBlock
+        | TeamBlock
+        | PricingBlock
+        | NoticeBlock
+        | ShareBlock
+        | CustomHtmlBlock
+      )[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Visitor popups with triggers and dismissal memory.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "popups".
+ */
+export interface Popup {
+  id: number;
+  title: string;
+  enabled?: boolean | null;
+  heading?: string | null;
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  links?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+          /**
+           * Choose how the link should be rendered.
+           */
+          appearance?: ('default' | 'outline') | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  trigger?: ('delay' | 'scroll' | 'exit') | null;
+  delaySeconds?: number | null;
+  scrollPercent?: number | null;
+  frequency?: ('session' | 'day' | 'always') | null;
+  showOn?: ('all' | 'include') | null;
+  pages?: (number | Page)[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Who changed what and when. Entries are created automatically.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1997,6 +2104,14 @@ export interface PayloadLockedDocument {
         value: number | Category;
       } | null)
     | ({
+        relationTo: 'templates';
+        value: number | Template;
+      } | null)
+    | ({
+        relationTo: 'popups';
+        value: number | Popup;
+      } | null)
+    | ({
         relationTo: 'users';
         value: number | User;
       } | null)
@@ -2145,6 +2260,7 @@ export interface PagesSelect<T extends boolean = true> {
         label?: T;
         id?: T;
       };
+  template?: T;
   path?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3103,6 +3219,76 @@ export interface CategoriesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   deletedAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "templates_select".
+ */
+export interface TemplatesSelect<T extends boolean = true> {
+  title?: T;
+  layout?:
+    | T
+    | {
+        content?: T | ContentBlockSelect<T>;
+        imageText?: T | ImageTextBlockSelect<T>;
+        cards?: T | CardsBlockSelect<T>;
+        mediaBlock?: T | MediaBlockSelect<T>;
+        gallery?: T | GalleryBlockSelect<T>;
+        accordion?: T | AccordionBlockSelect<T>;
+        quote?: T | QuoteBlockSelect<T>;
+        logos?: T | LogosBlockSelect<T>;
+        cta?: T | CallToActionBlockSelect<T>;
+        archive?: T | ArchiveBlockSelect<T>;
+        formBlock?: T | FormBlockSelect<T>;
+        divider?: T | DividerBlockSelect<T>;
+        columns?: T | ColumnsBlockSelect<T>;
+        slider?: T | SliderBlockSelect<T>;
+        logoMarquee?: T | LogoMarqueeBlockSelect<T>;
+        embed?: T | EmbedBlockSelect<T>;
+        tabs?: T | TabsBlockSelect<T>;
+        timeline?: T | TimelineBlockSelect<T>;
+        stats?: T | StatsBlockSelect<T>;
+        team?: T | TeamBlockSelect<T>;
+        pricing?: T | PricingBlockSelect<T>;
+        notice?: T | NoticeBlockSelect<T>;
+        share?: T | ShareBlockSelect<T>;
+        customHtml?: T | CustomHtmlBlockSelect<T>;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "popups_select".
+ */
+export interface PopupsSelect<T extends boolean = true> {
+  title?: T;
+  enabled?: T;
+  heading?: T;
+  content?: T;
+  links?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+              appearance?: T;
+            };
+        id?: T;
+      };
+  trigger?: T;
+  delaySeconds?: T;
+  scrollPercent?: T;
+  frequency?: T;
+  showOn?: T;
+  pages?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

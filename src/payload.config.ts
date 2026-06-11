@@ -12,7 +12,9 @@ import { Categories } from './collections/Categories'
 import { NotFoundLog } from './collections/NotFoundLog'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
+import { Popups } from './collections/Popups'
 import { Posts } from './collections/Posts'
+import { Templates } from './collections/Templates'
 import { Users } from './collections/Users'
 import { Footer } from './Footer/config'
 import { Header } from './Header/config'
@@ -89,7 +91,7 @@ export default buildConfig({
         }),
       }
     : {}),
-  collections: [Pages, Posts, Media, Categories, Users, ActivityLog, NotFoundLog],
+  collections: [Pages, Posts, Media, Categories, Templates, Popups, Users, ActivityLog, NotFoundLog],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer, SiteSettings],
   plugins,
